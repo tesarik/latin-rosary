@@ -21,7 +21,7 @@ import {
   MAX_CUSTOM_TITLE,
   type Plan,
 } from "./plans";
-import { ORDINARY_PRAYERS, LITANIES } from "./sequence";
+import { ORDINARY_PRAYERS, LITANIES } from "./sets";
 import { PRAYER_TYPES } from "./prayers";
 
 const plan = (steps: Plan["steps"], name = "Večerní modlitba"): Plan =>

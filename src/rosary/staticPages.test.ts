@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { buildStaticPages, slugify } from "./staticPages";
 import { isBuiltInKey } from "./navigation";
-import { LITANIES, ORDINARY_PRAYERS, OTHER_PRAYER_SETS } from "./sequence";
+import { LITANIES, ORDINARY_PRAYERS, OTHER_PRAYER_SETS } from "./sets";
 import { MYSTERIES } from "./prayers";
 import { SUPPORTED_LOCALES } from "./i18n";
 

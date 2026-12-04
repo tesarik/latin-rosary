@@ -11,7 +11,8 @@ import {
 import { PRAYERS_CS } from "./prayers.cs";
 import { PRAYERS_EN } from "./prayers.en";
 import { PRAYER_TRANSLATIONS } from "./allTranslations";
-import { buildChaplet, buildRosarySequence, sliceLines, CHAPLETS, OTHER_PRAYER_SETS, ORDINARY_PRAYERS, LITANIES, type SequenceItem } from "./sequence";
+import { buildChaplet, buildRosarySequence, sliceLines, type SequenceItem } from "./sequence";
+import { CHAPLETS, OTHER_PRAYER_SETS, ORDINARY_PRAYERS, LITANIES } from "./sets";
 import { parseLitany } from "./litany";
 import { BREAK, segments, stripBreaks } from "./breaks";
 import { SUPPORTED_LOCALES, type Locale } from "./i18n";

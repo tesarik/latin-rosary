@@ -17,14 +17,14 @@
 import type { Locale } from "./i18n";
 import { PRAYER_TYPES } from "./prayers";
 import { MENU_GROUPS, groupKeys } from "./menu";
+import { type SequenceItem } from "./sequence";
 import {
   ORDINARY_PRAYERS,
   LITANIES,
   OTHER_PRAYER_SETS,
   type OrdinaryPrayerKey,
   type LitanyKey,
-  type SequenceItem,
-} from "./sequence";
+} from "./sets";
 
 // The linear devotions a plan may include — each step of theirs already is a
 // section, so they inline cleanly.

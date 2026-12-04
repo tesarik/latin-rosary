@@ -9,7 +9,7 @@ import {
 } from "./navigation";
 import { STATE_VERSION, type SavedState } from "./storage";
 import { MYSTERIES } from "./prayers";
-import { OTHER_PRAYER_SETS, ORDINARY_PRAYERS, LITANIES } from "./sequence";
+import { OTHER_PRAYER_SETS, ORDINARY_PRAYERS, LITANIES } from "./sets";
 import { PLAN_COLOR, type Plan } from "./plans";
 
 const saved = (active: string | null, progress: Record<string, number>): SavedState => ({

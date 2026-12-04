@@ -26,7 +26,7 @@ const WELCOME_KEY = "ruzenec_welcome_seen";
 const JUMP_HINT_KEY = "ruzenec_hint_jump_seen";
 const KEEP_HINT_KEY = "ruzenec_hint_keep_seen";
 
-function loadFlag(key: string, fallback: boolean): boolean {
+export function loadFlag(key: string, fallback: boolean): boolean {
   try {
     const v = localStorage.getItem(key);
     return v === "1" ? true : v === "0" ? false : fallback;
@@ -35,7 +35,7 @@ function loadFlag(key: string, fallback: boolean): boolean {
   }
 }
 
-function saveFlag(key: string, on: boolean): void {
+export function saveFlag(key: string, on: boolean): void {
   try {
     localStorage.setItem(key, on ? "1" : "0");
   } catch {}

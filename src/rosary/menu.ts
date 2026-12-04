@@ -9,6 +9,7 @@
 // or saved plan.
 
 import type { Localized } from "./prayers";
+import { type SequenceItem } from "./sequence";
 import {
   LITANIES,
   ORDINARY_PRAYERS,
@@ -16,8 +17,7 @@ import {
   type LitanyKey,
   type OrdinaryPrayerKey,
   type OtherPrayerKey,
-  type SequenceItem,
-} from "./sequence";
+} from "./sets";
 import { marianAntiphon, occasionsOf, type Occasion } from "./liturgy";
 
 export type MenuKey = OrdinaryPrayerKey | LitanyKey | OtherPrayerKey;
