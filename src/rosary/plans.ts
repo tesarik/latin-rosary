@@ -17,7 +17,7 @@
 import type { Locale } from "./i18n";
 import { PRAYER_TYPES } from "./prayers";
 import { MENU_GROUPS, groupKeys } from "./menu";
-import { type SequenceItem } from "./sequence";
+import type { SequenceItem } from "./sequence";
 import {
   ORDINARY_PRAYERS,
   LITANIES,

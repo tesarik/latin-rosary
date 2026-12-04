@@ -9,7 +9,7 @@
 // or saved plan.
 
 import type { Localized } from "./prayers";
-import { type SequenceItem } from "./sequence";
+import type { SequenceItem } from "./sequence";
 import {
   LITANIES,
   ORDINARY_PRAYERS,
