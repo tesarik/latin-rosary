@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { searchTexts } from "./textSearch";
-import { useTranslation } from "./translations";
+import { useLatin, useTranslation } from "./translations";
 import { IN_SEASON_COLOR, IN_SEASON_ART, IN_SEASON_ICON, MENU_GROUPS, searchMenu } from "./menu";
 import { STRINGS, type Locale } from "./i18n";
 import type { PrayerSetKey } from "./navigation";
@@ -34,10 +34,11 @@ export default function PrayersTab({ onStart, onStartAt, resume, theme, locale }
   const found = searching ? searchMenu(query) : [];
   // The search in the prayers' own words, below the names found; the
   // translation joins in once its table has loaded.
+  const latin = useLatin();
   const table = useTranslation(locale);
   const textHits = useMemo(
-    () => (searching ? searchTexts(query, locale, table, searchMenu(query)) : []),
-    [searching, query, locale, table],
+    () => (searching ? searchTexts(query, locale, { latin, table }, searchMenu(query)) : []),
+    [searching, query, locale, latin, table],
   );
   return (<>
       <TabTitle>{t.tabPrayersTitle}</TabTitle>

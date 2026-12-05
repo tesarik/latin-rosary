@@ -1,7 +1,7 @@
 import { readKey, writeFlag, writeKey } from "./kv";
 // UI strings and the supported UI languages (Czech and English).
 //
-// The Latin prayer texts in prayers.ts are never localized; the *translations*
+// The Latin prayer texts in prayers.la.ts are never localized; the *translations*
 // beside them (prayers.<locale>.ts, see translations.ts) are keyed by exactly
 // these locales, so
 // adding a locale here means adding a full translation of every prayer.

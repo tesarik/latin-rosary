@@ -2,8 +2,8 @@ import { SERIF, ui } from "./fonts";
 import { MissalArt } from "./MissalArt";
 import { currentLook } from "./look";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type MutableRefObject, type ReactNode, type Ref } from "react";
-import { PRAYER_TYPES, PRAYERS, getHailMary, getHailMaryTr } from "./prayers";
-import { useTranslation } from "./translations";
+import { PRAYER_TYPES, getHailMary, getHailMaryTr } from "./prayers";
+import { useLatin, useTranslation } from "./translations";
 import { sliceLines, type SequenceItem } from "./sequence";
 import { segments, stripBreaks } from "./breaks";
 import { STRINGS, type Locale, type PrayerLanguage } from "./i18n";
@@ -157,6 +157,9 @@ function PrayerBody({ currentPrayer, accentColor, locale, language, fontSizeClam
   // The shown language's table, loaded on demand (translations.ts); until it
   // arrives a translated prayer shows its Latin.
   const table = useTranslation(locale);
+  // The Latin texts too are a chunk of their own (fetched at startup, so
+  // nearly always here by now); the Ave María and own prayers don't need it.
+  const latinTable = useLatin();
   if (!currentPrayer) return null;
   const sizedBodyStyle = { ...bodyStyle, fontSize: fontSizeClamp };
   const clauseColor = accentText(accentColor, theme);
@@ -214,9 +217,15 @@ function PrayerBody({ currentPrayer, accentColor, locale, language, fontSizeClam
   // A litany step may be one section of a longer text: the same line range in
   // every language, since the translations keep the Latin's line structure.
   const cut = (full: string) => currentPrayer.lines ? sliceLines(full, currentPrayer.lines) : full;
-  const latin = cut(PRAYERS[currentPrayer.type]);
   const trFull = language !== "latin" ? table?.[currentPrayer.type] : undefined;
   const trText = trFull !== undefined ? cut(trFull) : undefined;
+  const latinFull = latinTable?.[currentPrayer.type];
+  // Until the Latin has loaded: the translation if that is what is asked
+  // for, else an empty card that says it is busy.
+  if (latinFull === undefined && !(showTranslation && trText !== undefined)) {
+    return <div aria-busy="true" style={{ ...sizedBodyStyle, minHeight: "3em" }} />;
+  }
+  const latin = latinFull !== undefined ? cut(latinFull) : trText!;
   if (both && trText !== undefined) {
     if (isLitanyType(currentPrayer.type)) {
       return (

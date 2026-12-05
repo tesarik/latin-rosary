@@ -1,7 +1,7 @@
 import { stripBreaks } from "./breaks";
 import type { Locale } from "./i18n";
 import { MENU_GROUPS, foldName, groupKeys, menuEntry, type MenuKey } from "./menu";
-import { PRAYERS, PRAYER_TYPES, getHailMary, getHailMaryTr, type PrayerType, type StaticPrayerType } from "./prayers";
+import { PRAYER_TYPES, getHailMary, getHailMaryTr, type PrayerType, type StaticPrayerType } from "./prayers";
 import { sliceLines, type SequenceItem } from "./sequence";
 import type { TranslationTable } from "./translations";
 
@@ -62,13 +62,13 @@ function plain(text: string): string {
   return stripBreaks(text).replace(/\{\/?r\}/g, "");
 }
 
-function latinOf(item: SequenceItem): string {
+function latinOf(item: SequenceItem, latin: TranslationTable): string {
   if (item.type === PRAYER_TYPES.HAIL_MARY) {
     const h = getHailMary(item.mystery);
     return [h.before, h.mystery, h.after].filter(Boolean).join(" ");
   }
   if (item.type === PRAYER_TYPES.CUSTOM) return "";
-  const full = PRAYERS[item.type as StaticPrayerType];
+  const full = latin[item.type as StaticPrayerType];
   return plain(item.lines ? sliceLines(full, item.lines) : full);
 }
 
@@ -130,16 +130,22 @@ function match({ text, folded, at }: Folded, words: string[]): number | null {
 // Every listed prayer whose text holds each word of the query on one step
 // (the Latin first, then the translation), its first such step, sorted as
 // the menu sorts by Latin name; none for a query under MIN_TEXT_QUERY
-// characters, and those `skip` names (found by name already) left out.
-export function searchTexts(query: string, locale: Locale, table: TranslationTable | undefined, skip: readonly MenuKey[] = []): TextHit[] {
+// characters, and those `skip` names (found by name already) left out. Either
+// table may still be loading (undefined): its texts are then not searched.
+export function searchTexts(
+  query: string,
+  locale: Locale,
+  { latin, table }: { latin: TranslationTable | undefined; table: TranslationTable | undefined },
+  skip: readonly MenuKey[] = [],
+): TextHit[] {
   const words = wordsOf(query);
   if (words.join("").length < MIN_TEXT_QUERY) return [];
   const hits = new Map<MenuKey, TextHit>();
   for (const u of allUnits()) {
     if (hits.has(u.key) || skip.includes(u.key)) continue;
-    u.la ??= folding(latinOf(u.item));
-    const laAt = match(u.la, words);
-    if (laAt !== null) { hits.set(u.key, { key: u.key, step: u.step, ...snippetOf(u.la.text, laAt, words), tr: false }); continue; }
+    if (latin) u.la ??= folding(latinOf(u.item, latin));
+    const laAt = latin && u.la ? match(u.la, words) : null;
+    if (laAt !== null && u.la) { hits.set(u.key, { key: u.key, step: u.step, ...snippetOf(u.la.text, laAt, words), tr: false }); continue; }
     if (u.tr?.locale !== locale || u.tr.table !== table) u.tr = { ...folding(translationOf(u.item, locale, table)), locale, table };
     const trAt = match(u.tr, words);
     if (trAt !== null) hits.set(u.key, { key: u.key, step: u.step, ...snippetOf(u.tr.text, trAt, words), tr: true });

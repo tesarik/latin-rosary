@@ -1,13 +1,13 @@
 import { describe, it, expect } from "vitest";
 import {
   PRAYER_TYPES,
-  PRAYERS,
   MYSTERIES,
   getHailMary,
   getHailMaryTr,
   type PrayerType,
   type MysteryKey,
 } from "./prayers";
+import { PRAYERS } from "./prayers.la";
 import { PRAYERS_CS } from "./prayers.cs";
 import { PRAYERS_EN } from "./prayers.en";
 import { PRAYER_TRANSLATIONS } from "./allTranslations";

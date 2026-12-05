@@ -135,8 +135,9 @@ describe("the search in the prayers' text", () => {
     render(<Rosary />);
     fireEvent.click(screen.getByRole("button", { name: new RegExp(t.tabPrayers) }));
     fireEvent.change(screen.getByRole("searchbox", { name: t.searchPlaceholder }), { target: { value: "turris eburnea" } });
-    expect(screen.getByText(t.searchInText)).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: t.startPrayerAria("The Litany of Loreto") }));
+    // The Latin texts arrive as their own chunk; the hits in them follow.
+    expect(await screen.findByText(t.searchInText)).toBeTruthy();
+    fireEvent.click(await screen.findByRole("button", { name: t.startPrayerAria("The Litany of Loreto") }));
     // The Litany of Loreto, on its fourth part (Spéculum iustítiæ).
     expect(await screen.findByText(t.stepCount(4, 6))).toBeTruthy();
   });

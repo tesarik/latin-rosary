@@ -213,7 +213,7 @@ const BRIGIT_PRAYERS = [
 
 // In full: the opening prayer + 7 sheddings × (meditation + Pater Noster +
 // Ave María) = 22 steps. Linear, no beads. Texts are a translation, not a
-// sourced edition (see the note in prayers.ts above the BRIGIT_* entries).
+// sourced edition (see the note in prayers.la.ts above the BRIGIT_* entries).
 // The opening and the meditations are optional: without them the devotion is
 // the seven Paters and Aves themselves, 14 steps, each Pater the section of
 // its shedding.
