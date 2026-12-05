@@ -1,3 +1,4 @@
+import { readKey, writeKey } from "./kv";
 // Prayer-body text-size preference. A bounded stepped scale (finer than the old
 // three fixed levels) that the user nudges smaller / bigger from the header
 // control. The chosen step index is persisted under its own localStorage key,
@@ -27,18 +28,13 @@ const FONT_SCALE_STORAGE_KEY = "ruzenec_font_size";
 const LEGACY: Record<string, number> = { small: 1, medium: 2, large: 4 };
 
 export function loadSavedFontScale(): number | null {
-  try {
-    const raw = localStorage.getItem(FONT_SCALE_STORAGE_KEY);
-    if (raw === null) return null;
-    if (raw in LEGACY) return LEGACY[raw]!;
-    const n = Number.parseInt(raw, 10);
-    if (Number.isFinite(n)) return clampFontScale(n);
-  } catch {}
-  return null;
+  const raw = readKey(FONT_SCALE_STORAGE_KEY);
+  if (raw === null) return null;
+  if (Object.hasOwn(LEGACY, raw)) return LEGACY[raw]!;
+  const n = Number.parseInt(raw, 10);
+  return Number.isFinite(n) ? clampFontScale(n) : null;
 }
 
 export function saveFontScale(index: number): void {
-  try {
-    localStorage.setItem(FONT_SCALE_STORAGE_KEY, String(clampFontScale(index)));
-  } catch {}
+  writeKey(FONT_SCALE_STORAGE_KEY, String(clampFontScale(index)));
 }

@@ -298,6 +298,23 @@ type Props = {
 };
 
 // The tappable white card that wraps the current prayer's text.
+//
+// Layouts: the Ave María with its mystery clause in the accent colour; a
+// litany (any LITANY_* type) left-aligned, one invocation a line, a run of one
+// response shown once in a sticky ℟ band (litany.ts); a plan's own prayer as
+// plain text, never markup; anything else as its text with a red initial.
+// With the translation under the Latin (`language` "both") it stands under
+// each line where both texts have as many lines, under each phrase where the
+// text has break points (breaks.ts), else under the paragraph; a litany pairs
+// invocations when both texts parse alike (`sameShape`). Until the
+// translation table has loaded, the Latin shows alone, untagged.
+//
+// `contained` (the prayer screen): the card grows with its text up to the
+// navigation and then scrolls inside, so the progress above never scrolls
+// away. Only side padding sits on the scroller (a sticky ℟ band sticks at its
+// padding edge). While more text lies below, the text fades out at the foot
+// (a mask, which works on the Misál's transparent page) and a nudging ↓
+// scrolls it on.
 // Click anywhere on the card to advance — except when the user is selecting
 // text or interacting with the language select, in which case the parent's
 // click handler bails out. Which language the body shows (Latin or the active

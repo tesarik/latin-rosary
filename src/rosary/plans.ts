@@ -17,14 +17,15 @@
 import type { Locale } from "./i18n";
 import { PRAYER_TYPES } from "./prayers";
 import { MENU_GROUPS, groupKeys } from "./menu";
+import type { SequenceItem } from "./sequence";
 import {
   ORDINARY_PRAYERS,
   LITANIES,
   OTHER_PRAYER_SETS,
   type OrdinaryPrayerKey,
   type LitanyKey,
-  type SequenceItem,
-} from "./sequence";
+} from "./sets";
+import { readJson, writeJson } from "./kv";
 
 // The linear devotions a plan may include — each step of theirs already is a
 // section, so they inline cleanly.
@@ -193,32 +194,22 @@ function sanitizeCustom(raw: unknown): CustomPrayer[] {
 }
 
 export function loadPlans(): Plan[] {
-  try {
-    const raw = localStorage.getItem(PLANS_STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw) as { version?: number; plans?: unknown };
-    if (parsed.version !== PLANS_VERSION || !Array.isArray(parsed.plans)) return [];
-    const seen = new Set<string>();
-    const plans: Plan[] = [];
-    for (const candidate of parsed.plans) {
-      const plan = sanitizePlan(candidate);
-      if (!plan || seen.has(plan.id)) continue;
-      seen.add(plan.id);
-      plans.push(plan);
-      if (plans.length >= MAX_PLANS) break;
-    }
-    return plans;
-  } catch {}
-  return [];
+  const parsed = readJson(PLANS_STORAGE_KEY) as { version?: number; plans?: unknown } | null | undefined;
+  if (!parsed || parsed.version !== PLANS_VERSION || !Array.isArray(parsed.plans)) return [];
+  const seen = new Set<string>();
+  const plans: Plan[] = [];
+  for (const candidate of parsed.plans) {
+    const plan = sanitizePlan(candidate);
+    if (!plan || seen.has(plan.id)) continue;
+    seen.add(plan.id);
+    plans.push(plan);
+    if (plans.length >= MAX_PLANS) break;
+  }
+  return plans;
 }
 
 export function savePlans(plans: Plan[]): void {
-  try {
-    localStorage.setItem(
-      PLANS_STORAGE_KEY,
-      JSON.stringify({ version: PLANS_VERSION, plans: plans.slice(0, MAX_PLANS) })
-    );
-  } catch {}
+  writeJson(PLANS_STORAGE_KEY, { version: PLANS_VERSION, plans: plans.slice(0, MAX_PLANS) });
 }
 
 // localStorage in an installed PWA can be evicted under storage pressure. Ask

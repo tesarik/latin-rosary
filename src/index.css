@@ -30,6 +30,8 @@ html, body, #root {
   --text-strong: #2A2620;
   --text-soft: #5C5548;
   --text-muted: #6B6352;
+  /* The translation under the Latin: clearly lighter than --text, but never
+     under 4.5 : 1 against the page (about 5 : 1) — in every look and theme. */
   --tr-text: #786F5E;
   --bead-past: #A69C8A;
   --bead-future: #DCD3C1;

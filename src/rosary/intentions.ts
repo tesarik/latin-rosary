@@ -1,3 +1,4 @@
+import { readJson, writeJson } from "./kv";
 // A private intention for each prayer: one line the user writes before
 // praying ("za rodinu"), shown under the label while that prayer is open and
 // kept for the next time, until the user changes or clears it. User data, like
@@ -25,19 +26,12 @@ export function sanitizeIntentions(raw: unknown): Intentions {
 }
 
 export function loadIntentions(): Intentions {
-  try {
-    const raw = localStorage.getItem(INTENTIONS_STORAGE_KEY);
-    return raw ? sanitizeIntentions(JSON.parse(raw)) : {};
-  } catch {
-    return {};
-  }
+  const raw = readJson(INTENTIONS_STORAGE_KEY);
+  return raw === undefined ? {} : sanitizeIntentions(raw);
 }
 
 export function saveIntentions(intentions: Intentions): void {
-  try {
-    if (Object.keys(intentions).length === 0) localStorage.removeItem(INTENTIONS_STORAGE_KEY);
-    else localStorage.setItem(INTENTIONS_STORAGE_KEY, JSON.stringify(intentions));
-  } catch {}
+  writeJson(INTENTIONS_STORAGE_KEY, Object.keys(intentions).length === 0 ? null : intentions);
 }
 
 // Sets a prayer's intention, or clears it when the text is empty.

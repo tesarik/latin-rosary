@@ -5,11 +5,13 @@
 //
 // User-defined plans aren't a static registry — they're loaded from storage and
 // can be edited or deleted — so the functions that need them take the current
-// plan list as an argument rather than reaching for it themselves.
+// plan list as an argument rather than reaching for it themselves. Likewise
+// the user's choices that change a set's length (the rosary's optional
+// opening prayers) come in as `SequenceOptions`, never from a global.
 
 import { MYSTERIES, type MysteryKey } from "./prayers";
+import { buildRosarySequence, type SequenceItem, type SequenceOptions } from "./sequence";
 import {
-  buildRosarySequence,
   BRIGIT_SHORT,
   CHAPLETS,
   FULL_ROSARY,
@@ -22,8 +24,7 @@ import {
   type OtherPrayerKey,
   type OrdinaryPrayerKey,
   type LitanyKey,
-  type SequenceItem,
-} from "./sequence";
+} from "./sets";
 import {
   buildPlanSequence,
   findPlan,
@@ -53,6 +54,9 @@ export const isBrigitShortKey = (k: PrayerSetKey): k is BrigitShortKey => has(BR
 export const isFullRosaryKey = (k: PrayerSetKey): k is FullRosaryKey => has(FULL_ROSARY, k);
 export const isOrdinaryKey = (k: PrayerSetKey): k is OrdinaryPrayerKey => has(ORDINARY_PRAYERS, k);
 export const isLitanyKey = (k: PrayerSetKey): k is LitanyKey => has(LITANIES, k);
+// A set opened by the rosary's own opening — a mystery set or all fifteen
+// decades: the sets the rosary's optional opening prayers lengthen.
+export const hasRosaryOpening = (k: string): k is MysteryKey | FullRosaryKey => has(MYSTERIES, k) || has(FULL_ROSARY, k);
 
 export function getPrayerSetMeta(
   key: PrayerSetKey,
@@ -93,13 +97,13 @@ export function getPrayerSetMeta(
   return { name: o.name, color: o.color, kind: "linear" };
 }
 
-export function buildSequence(key: PrayerSetKey, plans: Plan[] = []): SequenceItem[] {
+export function buildSequence(key: PrayerSetKey, plans: Plan[] = [], opts: SequenceOptions = {}): SequenceItem[] {
   if (isPlanKey(key)) {
     const plan = findPlan(plans, key);
     return plan ? buildPlanSequence(plan) : [];
   }
-  if (isRosaryKey(key)) return buildRosarySequence(MYSTERIES[key]);
-  if (isFullRosaryKey(key)) return FULL_ROSARY[key].build();
+  if (isRosaryKey(key)) return buildRosarySequence(MYSTERIES[key], opts);
+  if (isFullRosaryKey(key)) return FULL_ROSARY[key].build(opts);
   if (isChapletKey(key)) return CHAPLETS[key].build();
   if (isBrigitShortKey(key)) return BRIGIT_SHORT[key].build();
   if (isOrdinaryKey(key)) return ORDINARY_PRAYERS[key].build();
@@ -132,27 +136,28 @@ export const isPersistableKey = (
 // at its saved step, or at the start if it had none.
 export function resolveSession(
   saved: SavedState | null,
-  plans: Plan[] = []
+  plans: Plan[] = [],
+  opts: SequenceOptions = {}
 ): {
   active: { key: PrayerSetKey; step: number; sequence: SequenceItem[] } | null;
   progress: Record<string, number>;
 } {
   const progress: Record<string, number> = {};
   for (const [k, step] of Object.entries(saved?.progress ?? {})) {
-    if (resumeStep(k, step, plans) !== null) progress[k] = step;
+    if (resumeStep(k, step, plans, opts) !== null) progress[k] = step;
   }
   const key = saved?.active;
   if (!key || !isPersistableKey(key, plans)) return { active: null, progress };
   const step = has(progress, key) ? progress[key]! : 0;
-  return { active: { key, step, sequence: buildSequence(key, plans) }, progress };
+  return { active: { key, step, sequence: buildSequence(key, plans, opts) }, progress };
 }
 
 // The step to resume a set at, or null if a saved step is not worth resuming:
 // a set that isn't persistable, the first step, or past the end of the
 // sequence as it is built now.
-export function resumeStep(key: string, step: number, plans: Plan[] = []): number | null {
+export function resumeStep(key: string, step: number, plans: Plan[] = [], opts: SequenceOptions = {}): number | null {
   if (!isPersistableKey(key, plans) || step <= 0) return null;
-  return step < buildSequence(key, plans).length ? step : null;
+  return step < buildSequence(key, plans, opts).length ? step : null;
 }
 
 // A move is valid only if it lands on a real, different step. Used by next /

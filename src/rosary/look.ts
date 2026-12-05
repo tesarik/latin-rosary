@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { ui } from "./fonts";
 import { accentText, type Theme } from "./theme";
+import { readKey, writeKey } from "./kv";
 
 // The app's look, chosen in the settings, each in a light and a dark theme:
 //   base   — Základ / Basic: the look up to 0.30: cool greys, Arial names, a
@@ -22,17 +23,12 @@ const LOOK_STORAGE_KEY = "ruzenec_look";
 
 // The saved look, else Základ. index.html's pre-paint script does the same.
 export function loadSavedLook(): Look {
-  try {
-    const v = localStorage.getItem(LOOK_STORAGE_KEY);
-    if (v === "base" || v === "paper" || v === "missal") return v;
-  } catch {}
-  return DEFAULT_LOOK;
+  const v = readKey(LOOK_STORAGE_KEY);
+  return v === "base" || v === "paper" || v === "missal" ? v : DEFAULT_LOOK;
 }
 
 export function saveLook(look: Look): void {
-  try {
-    localStorage.setItem(LOOK_STORAGE_KEY, look);
-  } catch {}
+  writeKey(LOOK_STORAGE_KEY, look);
 }
 
 let current: Look = typeof document !== "undefined" ? lookOf(document.documentElement.dataset.look) : DEFAULT_LOOK;

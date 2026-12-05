@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { MENU_GROUPS, groupKeys, inSeason, menuEntry, searchMenu, type MenuKey } from "./menu";
-import { LITANIES, ORDINARY_PRAYERS, OTHER_PRAYER_SETS } from "./sequence";
+import { LITANIES, ORDINARY_PRAYERS, OTHER_PRAYER_SETS } from "./sets";
 
 describe("MENU_GROUPS", () => {
   const listed = MENU_GROUPS.flatMap(groupKeys);

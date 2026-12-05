@@ -1,4 +1,5 @@
 import type { PrayerSetKind } from "./navigation";
+import { readFlag, writeFlag } from "./kv";
 
 // Small on/off preferences of the prayer screen, each under its own key like
 // the theme or text size: not versioned, kept across resets.
@@ -26,33 +27,19 @@ const WELCOME_KEY = "ruzenec_welcome_seen";
 const JUMP_HINT_KEY = "ruzenec_hint_jump_seen";
 const KEEP_HINT_KEY = "ruzenec_hint_keep_seen";
 
-function loadFlag(key: string, fallback: boolean): boolean {
-  try {
-    const v = localStorage.getItem(key);
-    return v === "1" ? true : v === "0" ? false : fallback;
-  } catch {
-    return fallback;
-  }
-}
 
-function saveFlag(key: string, on: boolean): void {
-  try {
-    localStorage.setItem(key, on ? "1" : "0");
-  } catch {}
-}
-
-export const loadVibrate = (): boolean => loadFlag(VIBRATE_KEY, true);
-export const saveVibrate = (on: boolean): void => saveFlag(VIBRATE_KEY, on);
-export const loadDim = (): boolean => loadFlag(DIM_KEY, false);
-export const saveDim = (on: boolean): void => saveFlag(DIM_KEY, on);
-export const loadMeditation = (): boolean => loadFlag(MEDITATION_KEY, false);
-export const saveMeditation = (on: boolean): void => saveFlag(MEDITATION_KEY, on);
-export const loadRosaryFull = (): boolean => loadFlag(ROSARY_FULL_KEY, false);
-export const saveRosaryFull = (on: boolean): void => saveFlag(ROSARY_FULL_KEY, on);
-export const loadHintSeen = (): boolean => loadFlag(HINT_KEY, false);
-export const saveHintSeen = (): void => saveFlag(HINT_KEY, true);
-export const loadWelcomeSeen = (): boolean => loadFlag(WELCOME_KEY, false) || loadHintSeen();
-export const saveWelcomeSeen = (): void => saveFlag(WELCOME_KEY, true);
+export const loadVibrate = (): boolean => readFlag(VIBRATE_KEY, true);
+export const saveVibrate = (on: boolean): void => writeFlag(VIBRATE_KEY, on);
+export const loadDim = (): boolean => readFlag(DIM_KEY, false);
+export const saveDim = (on: boolean): void => writeFlag(DIM_KEY, on);
+export const loadMeditation = (): boolean => readFlag(MEDITATION_KEY, false);
+export const saveMeditation = (on: boolean): void => writeFlag(MEDITATION_KEY, on);
+export const loadRosaryFull = (): boolean => readFlag(ROSARY_FULL_KEY, false);
+export const saveRosaryFull = (on: boolean): void => writeFlag(ROSARY_FULL_KEY, on);
+export const loadHintSeen = (): boolean => readFlag(HINT_KEY, false);
+export const saveHintSeen = (): void => writeFlag(HINT_KEY, true);
+export const loadWelcomeSeen = (): boolean => readFlag(WELCOME_KEY, false) || loadHintSeen();
+export const saveWelcomeSeen = (): void => writeFlag(WELCOME_KEY, true);
 
 // The prayer screen's one-time hints, one at a time, in this order: how to
 // step (from the first step), how to jump by a larger bead (where there are
@@ -68,10 +55,10 @@ const HINT_KEYS: Record<Hint, string> = { step: HINT_KEY, jump: JUMP_HINT_KEY, k
 
 export const loadHintsSeen = (): HintsSeen => ({
   step: loadHintSeen(),
-  jump: loadFlag(JUMP_HINT_KEY, false),
-  keep: loadFlag(KEEP_HINT_KEY, false),
+  jump: readFlag(JUMP_HINT_KEY, false),
+  keep: readFlag(KEEP_HINT_KEY, false),
 });
-export const saveHintDone = (hint: Hint): void => saveFlag(HINT_KEYS[hint], true);
+export const saveHintDone = (hint: Hint): void => writeFlag(HINT_KEYS[hint], true);
 
 export function hintToShow(
   seen: HintsSeen,

@@ -11,12 +11,8 @@ import { MYSTERIES, PRAYERS, PRAYER_TYPES, getHailMary, getHailMaryTr, type Loca
 import { PRAYER_TRANSLATIONS } from "./allTranslations";
 import { stripBreaks } from "./breaks";
 import { PRAYER_NOTES } from "./notes";
-import {
-  buildRosarySequence,
-  sliceLines,
-  CHAPLETS,
-  type SequenceItem,
-} from "./sequence";
+import { buildRosarySequence, sliceLines, type SequenceItem } from "./sequence";
+import { CHAPLETS } from "./sets";
 import { MENU_GROUPS, groupKeys, menuEntry, type MenuGroupKey } from "./menu";
 import { SUPPORTED_LOCALES, type Locale } from "./i18n";
 
