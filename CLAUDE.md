@@ -6,7 +6,7 @@ Where each prayer text comes from, and which texts are our own: `docs/sources.md
 
 ## Stack
 
-- React 18 + Vite 8 (Rolldown; Node 22+), TypeScript strict (`tsconfig.app.json` for the app, `tsconfig.node.json` for `vite.config.ts`, which has the `DOM` lib because it imports app modules to build the static pages).
+- React 19 + Vite 8 (Rolldown; Node 22+), TypeScript strict (`tsconfig.app.json` for the app, `tsconfig.node.json` for `vite.config.ts`, which has the `DOM` lib because it imports app modules to build the static pages).
 - **No CSS framework, no router, no state library — on purpose.** Styling is inline `style={{…}}`; the only stylesheet, `src/index.css`, holds the reset and the theme/look tokens (CSS custom properties).
 - Vitest: pure logic in `*.test.ts` (node), screens in `src/Rosary.test.tsx` (React Testing Library, jsdom, driven as a user would, in English).
 - PWA: `public/sw.js` is network-first for navigations but gives up after `NAV_TIMEOUT_MS` (3 s) and shows the kept page (dropping the late answer, so the kept `index.html` always matches the kept assets), cache-first for assets. Navigations are never served from cache alone. The cache is `ruzenec-<version>-<timestamp>` (the `swVersion()` plugin rewrites `__SW_VERSION__`); `activate` drops only other `ruzenec-*` buckets. The app registers `sw.js?v=<version>` with `updateViaCache: "none"`, because the CDN keeps `sw.js` three days. The SW never `skipWaiting()`s on its own: `useServiceWorkerUpdate` shows `UpdateToast`, which posts `SKIP_WAITING`, and a one-time `controllerchange` reload swaps the assets.
