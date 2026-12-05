@@ -1,6 +1,13 @@
 import { MYSTERIES, PRAYER_TYPES, type Localized, type MysteryKey, type MysterySet, type PrayerType } from "./prayers";
 import { roman } from "./roman";
 
+// How every prayer set is built as a sequence of steps. A rosary-like set
+// stamps its bead-bearing items with a `beadId` (RosaryBeads finds beads by
+// it, never by index); a linear set marks the steps that get a large,
+// tappable bead with a `section`, and cuts longer texts by `lines`. The
+// registries that name these builders are in sets.ts. Changing a sequence's
+// structure means bumping STATE_VERSION (storage.ts).
+
 export type SequenceItem = {
   type: PrayerType;
   label: string;
