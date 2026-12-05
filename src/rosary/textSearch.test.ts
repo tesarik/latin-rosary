@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { foldName, menuEntry } from "./menu";
 import { PRAYER_TRANSLATIONS } from "./allTranslations";
+import { PRAYERS } from "./prayers.la";
 import { MIN_TEXT_QUERY, searchTexts } from "./textSearch";
 
-const cs = PRAYER_TRANSLATIONS.cs;
+const cs = { latin: PRAYERS, table: PRAYER_TRANSLATIONS.cs };
 
 describe("search in the prayers' text", () => {
   it("finds a litany's invocation, on the step it is on", () => {
@@ -44,6 +45,12 @@ describe("search in the prayers' text", () => {
   });
 
   it("works with the Latin alone, before the translation has loaded", () => {
-    expect(searchTexts("pertransibit gladius", "en", undefined).some((h) => h.key === "septem_dolores")).toBe(true);
+    expect(searchTexts("pertransibit gladius", "en", { latin: PRAYERS, table: undefined }).some((h) => h.key === "septem_dolores")).toBe(true);
+  });
+
+  it("searches only the translation while the Latin loads", () => {
+    const only = { latin: undefined, table: PRAYER_TRANSLATIONS.cs };
+    expect(searchTexts("turris eburnea", "cs", only).some((h) => h.key === "loreto")).toBe(false);
+    expect(searchTexts("pod ochranu tvou", "cs", only).some((h) => h.key === "sub_tuum")).toBe(true);
   });
 });

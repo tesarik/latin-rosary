@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+- **The app starts faster on a first visit:** the prayer texts load beside the start screen instead of before it, so there is about a third less to download before it appears.
+
 ## [0.46.1]
 
 ### Fixed

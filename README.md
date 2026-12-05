@@ -107,7 +107,7 @@ On the PR branch, commit `chore: release X.Y.Z`: `npm version X.Y.Z --no-git-tag
 
 - `src/Rosary.tsx`: the app. It ties together the state hooks (`usePrefs`, `useUserData`, `useSession`) and lays out the prayer screen.
 - `src/rosary/`:
-  - Prayer data (`prayers.ts`), the prayer sets (`sets.ts`) and how they are built (`sequence.ts`), litany parsing (`litany.ts`), navigation and persistence logic (`navigation.ts`, `storage.ts`), the optional prayers' forms (`forms.ts`), plans (`plans.ts`), and the static prayer pages and sitemap (`staticPages.ts`).
+  - Prayer data (`prayers.ts`; the texts in `prayers.la.ts`, `prayers.cs.ts`, `prayers.en.ts`), the prayer sets (`sets.ts`) and how they are built (`sequence.ts`), litany parsing (`litany.ts`), navigation and persistence logic (`navigation.ts`, `storage.ts`), the optional prayers' forms (`forms.ts`), plans (`plans.ts`), and the static prayer pages and sitemap (`staticPages.ts`).
   - The components: the start screen (`MysteryMenu` and its tabs), the prayer screen (`PrayerHeader`, `PrayerCard`, `RosaryBeads`, `PrayerSections`, `PrayerNav`), `PlansScreen`, and the dialogs.
   - Unit tests: `*.test.ts`. Component tests (`src/Rosary.test.tsx`, React Testing Library in jsdom) drive the start screen and the prayer screen as a user would.
 - `src/main.tsx`: the entry point, with an error boundary around the app.

@@ -1,7 +1,7 @@
 # Where the prayer texts come from
 
 The record of every text's source, and of the texts that are our own. The
-texts themselves live in `src/rosary/prayers.ts` (Latin), `prayers.cs.ts` and
+texts themselves live in `src/rosary/prayers.la.ts` (Latin), `prayers.cs.ts` and
 `prayers.en.ts`; a text that is ours carries a banner comment there and a note
 in `src/rosary/notes.ts`. Longer research is in `docs/research/`.
 

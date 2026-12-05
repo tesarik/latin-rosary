@@ -23,9 +23,10 @@ Entry and orchestration:
 - `src/rosary/launch.ts` — `#plan=…` and `#pray=<name>` links read once on mount (`useLaunchFragment`); `prayLinkKey` resolves `rosarium`, `corona`, `continue` and built-in keys.
 
 Prayer data and logic (pure, no React):
-- `prayers.ts` — `PRAYER_TYPES`, `MYSTERIES`, the Latin `PRAYERS`, `getHailMary`/`getHailMaryTr`, types `Localized`, `MysteryKey`, `PrayerType`, `StaticPrayerType`. Banners mark texts that are ours.
+- `prayers.ts` — `PRAYER_TYPES`, `MYSTERIES`, `getHailMary`/`getHailMaryTr`, types `Localized`, `MysteryKey`, `PrayerType`, `StaticPrayerType`.
+- `prayers.la.ts` — the Latin texts (`PRAYERS`). Banners mark texts that are ours.
 - `prayers.cs.ts` / `prayers.en.ts` — the translations, 1:1 with `PRAYERS` (a missing one won't compile).
-- `translations.ts` — loads each translation table as its own chunk (`useTranslation`, `preloadTranslations`, `loadTranslation`). `allTranslations.ts` has them all at once, for the static pages and tests only.
+- `translations.ts` — loads the Latin and each translation table as chunks of their own, so the start screen doesn't wait for them (`useLatin`, `useTranslation`, `preloadTranslations` — the Latin and the shown language at startup, the rest when idle). Until the Latin arrives the card shows an empty busy box. `allTranslations.ts` has the translations all at once, for the static pages and tests only.
 - `sequence.ts` — `SequenceItem`, `SequenceOptions`, `sliceLines`, and every builder (rosary, full rosary, chaplet, linear devotions, Litany of the Saints).
 - `sets.ts` — the registries: `FULL_ROSARY`, `CHAPLETS`, `BRIGIT_SHORT`, `OTHER_PRAYER_SETS`, `ORDINARY_PRAYERS`, `LITANIES` (with the `litany()` line-range helper), and their key types.
 - `navigation.ts` — `PrayerSetKey`/`PrayerSetKind`, key guards, `getPrayerSetMeta`, `buildSequence`, `isPersistableKey`, `resolveSession`, `resumeStep`, `canGoToStep`.
@@ -109,10 +110,10 @@ Outside `src/`: `public/sw.js`, `public/manifest.webmanifest` (four shortcuts, L
 - **Keep `README.md`, `CLAUDE.md` and `CHANGELOG.md` in step with every change, in the same PR.** A new prayer or feature goes into README's feature list; a text that is ours into `docs/sources.md`; a user-visible change into CHANGELOG under `[Unreleased]`. CLAUDE.md lists rules and where things are, not inventories — don't add lists of prayers, keys or tests to it.
 - **Adding a prayer:** text in `PRAYERS` and every translation table (a new `StaticPrayerType`), an entry in `ORDINARY_PRAYERS` or `LITANIES` (or a builder + `OTHER_PRAYER_SETS`) with `nameTr` in every locale, then its key in `MENU_GROUPS` (`menu.test.ts` fails until it is). The start screen, the plan editor, search and its static pages follow on their own. A new litany response goes into `LITANY_RESPONSES` in each language.
 - **Changing a sequence:** stamp new bead-bearing items with a matching `beadId`, adjust `RosaryBeads` if the structure changes, and bump `STATE_VERSION`.
-- **Sources:** every text is transcribed from a trustworthy source unless `docs/sources.md` marks it ours. A text of ours gets a banner comment in `prayers.ts`, a note in `notes.ts` and a row in `docs/sources.md`. Never add an unsourced text without flagging it.
+- **Sources:** every text is transcribed from a trustworthy source unless `docs/sources.md` marks it ours. A text of ours gets a banner comment in `prayers.la.ts` (or the translation's file), a note in `notes.ts` and a row in `docs/sources.md`. Never add an unsourced text without flagging it.
 - **Spelling:** Latin diacritics (acute accents, æ, œ) are part of the text — preserve them exactly. Czech capitals follow the Latin (*Duch Svatý*, *Stvořitel*; pronouns for God lower-case: *tě prosíme*), except the Salve Regína's *k Tobě voláme*.
 - **Break points** `{/}` go right before a word, at matching places in the Latin and every translation; a text shared by several prayers is marked everywhere.
-- **App code must not import the translation tables or `allTranslations.ts`** directly (they would land in the main chunk); use `translations.ts`.
+- **App code must not import `prayers.la.ts`, the translation tables or `allTranslations.ts`** directly (they would land in the main chunk); use `translations.ts`. Only the static pages and the tests may.
 - Static pages stay plain HTML strings with no client script beyond the theme; everything interpolated goes through `escape`; don't change a slug lightly (it comes from the Latin name and is the indexed URL).
 - Accessibility: `aria-label` on icon buttons, `aria-live="polite"` on the prayer card, `aria-hidden="true"` on decorative SVGs.
 - `SUPPORTED_LOCALES` and the translation tables move together: a new locale needs a full `prayers.<xx>.ts`, listed in `translations.ts` and `allTranslations.ts`, a flag, `PAGE_STRINGS` and `HELP` entries (all enforced by the types).

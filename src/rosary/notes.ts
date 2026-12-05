@@ -2,7 +2,7 @@ import type { Localized } from "./prayers";
 import type { Locale } from "./i18n";
 
 // Where a less familiar prayer comes from, or that some of its text is ours
-// (mirroring the banners in prayers.ts): shown under the text on the static
+// (mirroring the banners in prayers.la.ts): shown under the text on the static
 // pages and, in the app, by the ⓘ beside the prayer's name. Only the prayers
 // that have something worth saying are here — the rosary and the everyday
 // prayers are not. Keyed by the set's key; a form of a set reads its main key.

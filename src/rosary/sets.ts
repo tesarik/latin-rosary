@@ -403,7 +403,7 @@ export const LITANIES: Record<LitanyKey, LitanyEntry> = {
     ["Agnus Dei", 75],
   ]),
   // Private devotion, not one of the approved liturgical litanies; its Latin is
-  // ours rather than a sourced original (see the banner in prayers.ts).
+  // ours rather than a sourced original (see the banner in prayers.la.ts).
   humility: litany("Litaníæ Humilitátis", { cs: "Litanie pokory", en: "The Litany of Humility" }, PRAYER_TYPES.LITANY_HUMILITY, [
     ["A desidério", 0],
     ["A timóre", 11],
