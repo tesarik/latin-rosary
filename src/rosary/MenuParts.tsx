@@ -6,7 +6,7 @@ import { STRINGS, type Locale } from "./i18n";
 import type { PrayerSetKey } from "./navigation";
 import { accentText, type Theme } from "./theme";
 import ResumeLine, { type ResumeInfo } from "./ResumeLine";
-import { PlanIcon } from "./PlansScreen";
+import PlanIcon from "./PlanIcon";
 import { STAR_PATH } from "./StarIcon";
 import { CAPTION, CARD, RUBRIC_CAPS, SERIF, headingSize, nameFont, ui } from "./fonts";
 import { currentLook, iconBg, ink } from "./look";

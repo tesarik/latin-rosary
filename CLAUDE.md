@@ -41,7 +41,8 @@ Prayer data and logic (pure, no React):
 Components (`src/rosary/`):
 - Start screen: `MysteryMenu` (the shell: tab bar, scroll memory per tab, footer, dialogs) with `RosaryTab`, `PrayersTab`, `MineTab`, `SettingsTab`; shared pieces in `MenuParts` (collapsible groups, rows, set buttons, badges, symbols), `menuStyles.ts` and `MenuChrome` (theme toggle, language picker, tab bar).
 - Prayer screen: `PrayerHeader`, `PrayerNav` (hint + Previous/Next/Finish), `PrayerCard` (the text; litany layout, interlinear translation), `RosaryBeads` (SVG ring), `PrayerSections` (bead strand), `SettingsMenu` (the ⋯), `LanguageToggle`, `OptionSwitch`, `IntentionLine`.
-- Elsewhere: `PlansScreen`, `ConfirmDialog` (`askConfirm`), `AboutDialog`, `HelpDialog`, `BackupCard`, `ReminderCard`, `LookPicker`, `UpdateToast`, `ErrorBoundary`, `MissalArt`/`missalArt.ts`, small glyphs (`StarIcon`, `ThemeIcon`, `Flag`, `ResumeLine`).
+- Plans: `PlansScreen` (the list) with `PlanEditor`, `PrayerPicker`, `CustomPrayerForm`, `PlanIcon`, `planStyles.ts`.
+- Elsewhere: `ConfirmDialog` (`askConfirm`), `AboutDialog`, `HelpDialog`, `BackupCard`, `ReminderCard`, `LookPicker`, `UpdateToast`, `ErrorBoundary`, `MissalArt`/`missalArt.ts`, small glyphs (`StarIcon`, `ThemeIcon`, `Flag`, `ResumeLine`).
 
 Outside `src/`: `public/sw.js`, `public/manifest.webmanifest` (four shortcuts, Latin names), `public/.htaccess` (http/www → https://rosarium.lat/), `index.html` (pre-paint script for theme, look and `--ui-k`), `vite.config.ts`, `art/` + `scripts/*.py` (pictures, see Pictures), `docs/research/`.
 
