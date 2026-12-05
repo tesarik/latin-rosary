@@ -111,13 +111,15 @@ export default defineConfig(({ mode }) => {
       __SW_VERSION__: JSON.stringify(swV),
     },
     build: {
-      rollupOptions: {
+      rolldownOptions: {
         output: {
           // React apart from the app: it changes far less often, so after an
           // update the browser keeps it and fetches only the app's chunk.
-          // (The prayer translations are split by their dynamic imports, see
+          // (The prayer texts are split by their dynamic imports, see
           // src/rosary/translations.ts.)
-          manualChunks: { react: ["react", "react-dom", "react-dom/client"] },
+          codeSplitting: {
+            groups: [{ name: "react", test: /[\\/]node_modules[\\/](react|react-dom|scheduler)[\\/]/ }],
+          },
         },
       },
     },

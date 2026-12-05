@@ -123,7 +123,7 @@ On the PR branch, commit `chore: release X.Y.Z`: `npm version X.Y.Z --no-git-tag
 
 ## Stack
 
-React 18, Vite 6, TypeScript (strict mode), Vitest. No CSS framework, no router, no state library. Styling is inline, with light/dark colour tokens in `src/index.css`.
+React 18, Vite 8, TypeScript (strict mode), Vitest. No CSS framework, no router, no state library. Styling is inline, with light/dark colour tokens in `src/index.css`.
 
 ## Sources
 
