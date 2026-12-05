@@ -35,7 +35,7 @@ Prayer data and logic (pure, no React):
 - `litany.ts` — `parseLitany` (runs of one response under a sticky ℟ band). `breaks.ts` — `{/}` break points pairing Latin and translation phrase by phrase.
 - `textSearch.ts` — search in the prayers' own words. `meditations.ts` — fruit and verse per decade. `notes.ts` — where a less familiar prayer comes from; `OPTIONAL_NOTES`.
 - `plans.ts` — user plans: types, storage, `sanitizePlan`, `buildPlanSequence`, own prayers, share-link codec. `favorites.ts`, `intentions.ts`, `backup.ts` (export/import of everything), `reminder.ts` (.ics / Google Calendar link).
-- `storage.ts` — `ruzenec_state`, `STATE_VERSION`, migrations. `prefs.ts` — small on/off preferences and the hints (`loadFlag`/`saveFlag`, `hintToShow`). `i18n.ts` — `STRINGS`, locales, `detectLocale`, the language preferences. `theme.ts`, `look.ts`, `fontSize.ts`, `uiScale.ts`, `fonts.ts` — see Theming and Typography.
+- `kv.ts` — the only access to `localStorage` (`readKey`/`writeKey`, `readJson`/`writeJson`, `readFlag`/`writeFlag`), best effort: never throws. `storage.ts` — `ruzenec_state`, `STATE_VERSION`, migrations. `prefs.ts` — small on/off preferences and the hints (`hintToShow`). `i18n.ts` — `STRINGS`, locales, `detectLocale`, the language preferences. `theme.ts`, `look.ts`, `fontSize.ts`, `uiScale.ts`, `fonts.ts` — see Theming and Typography.
 - `strand.ts` — rows of the bead strand. `roman.ts` — `roman(n)`. `analytics.ts` — GoatCounter, production only, never under DNT. `staticPages.ts` — the crawlable prayer pages and sitemap (built by a plugin in `vite.config.ts`).
 
 Components (`src/rosary/`):
@@ -61,7 +61,7 @@ Outside `src/`: `public/sw.js`, `public/manifest.webmanifest` (four shortcuts, L
 - A place is kept on ← and forgotten on Finish, on the start screen's ×, on ↺ (after a confirm) and when its plan is edited or deleted. Only persistable sets keep one (`isPersistableKey`); single prayers never do.
 - **`STATE_VERSION` (currently 6): bump on any structural change to a sequence or this schema**, and decide what still lines up (versions 4 and 5 are migrated; don't just extend the migration).
 - User data lives under its own keys, outside `ruzenec_state`, and survives resets and version bumps: `ruzenec_plans` (own `PLANS_VERSION`; `sanitizePlan` re-validates on load), `ruzenec_favorites`, `ruzenec_intentions`.
-- Preferences each have their own `ruzenec_*` key, unversioned. **A new `ruzenec_*` key must be added to `BACKUP_PREF_KEYS` or `BACKUP_DATA_KEYS` in `backup.ts`** (`backup.test.ts` scans the source).
+- Everything goes through `kv.ts`; no module touches `localStorage` itself. Preferences each have their own `ruzenec_*` key, unversioned. **A new `ruzenec_*` key must be added to `BACKUP_PREF_KEYS` or `BACKUP_DATA_KEYS` in `backup.ts`** (`backup.test.ts` scans the source).
 - Plan limits are enforced in both `sanitizePlan` and the editor, or a plan the editor allowed would vanish on the next load.
 
 ## Interactions worth knowing

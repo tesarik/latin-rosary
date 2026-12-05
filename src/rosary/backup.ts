@@ -3,6 +3,7 @@ import { MAX_FAVORITES, loadFavorites, sanitizeFavorites, saveFavorites } from "
 import { loadSavedState, saveState, STATE_VERSION } from "./storage";
 import type { MenuKey } from "./menu";
 import { loadIntentions, sanitizeIntentions, saveIntentions, type Intentions } from "./intentions";
+import { readKey, writeKey } from "./kv";
 
 // --- Backup of everything the app keeps --------------------------------------
 // It all lives only in this browser's localStorage (per origin), so clearing
@@ -55,10 +56,8 @@ const MAX_PREF_LENGTH = 40;
 export function exportBackup(): string {
   const prefs: Record<string, string> = {};
   for (const key of BACKUP_PREF_KEYS) {
-    try {
-      const v = localStorage.getItem(key);
-      if (v !== null) prefs[key] = v;
-    } catch {}
+    const v = readKey(key);
+    if (v !== null) prefs[key] = v;
   }
   const state = loadSavedState();
   return JSON.stringify({
@@ -134,7 +133,7 @@ export function applyBackup(backup: Backup): BackupSummary {
   saveIntentions(intentions);
   saveState(active, progress);
   for (const [key, value] of Object.entries(backup.prefs)) {
-    try { localStorage.setItem(key, value); } catch {}
+    writeKey(key, value);
   }
   return summary;
 }

@@ -1,3 +1,4 @@
+import { readKey, writeKey } from "./kv";
 // The size of the app's own text — buttons, labels, names, menus — chosen
 // on the start screen's Settings tab, in three steps. The prayer body has its
 // own size (fontSize.ts, the ⋯'s A−/A+); this one leaves it alone. Every
@@ -14,19 +15,12 @@ export const DEFAULT_UI_SCALE: UiScale = 0;
 const isUiScale = (n: number): n is UiScale => n === 0 || n === 1 || n === 2;
 
 export function loadUiScale(): UiScale {
-  try {
-    const n = Number(localStorage.getItem(UI_SCALE_KEY));
-    return isUiScale(n) ? n : DEFAULT_UI_SCALE;
-  } catch {
-    return DEFAULT_UI_SCALE;
-  }
+  const n = Number(readKey(UI_SCALE_KEY));
+  return isUiScale(n) ? n : DEFAULT_UI_SCALE;
 }
 
 export function saveUiScale(s: UiScale): void {
-  try {
-    if (s === DEFAULT_UI_SCALE) localStorage.removeItem(UI_SCALE_KEY);
-    else localStorage.setItem(UI_SCALE_KEY, String(s));
-  } catch {}
+  writeKey(UI_SCALE_KEY, s === DEFAULT_UI_SCALE ? null : String(s));
 }
 
 export function applyUiScale(s: UiScale): void {

@@ -1,3 +1,4 @@
+import { readKey, writeFlag, writeKey } from "./kv";
 // UI strings and the supported UI languages (Czech and English).
 //
 // The Latin prayer texts in prayers.ts are never localized; the *translations*
@@ -622,19 +623,15 @@ export function detectLocale(): Locale {
 const LOCALE_STORAGE_KEY = "ruzenec_locale";
 
 export function loadSavedLocale(): Locale | null {
-  try {
-    const raw = localStorage.getItem(LOCALE_STORAGE_KEY);
-    if (raw && (SUPPORTED_LOCALES as readonly string[]).includes(raw)) {
-      return raw as Locale;
-    }
-  } catch {}
+  const raw = readKey(LOCALE_STORAGE_KEY);
+  if (raw && (SUPPORTED_LOCALES as readonly string[]).includes(raw)) {
+    return raw as Locale;
+  }
   return null;
 }
 
 export function saveLocale(locale: Locale): void {
-  try {
-    localStorage.setItem(LOCALE_STORAGE_KEY, locale);
-  } catch {}
+  writeKey(LOCALE_STORAGE_KEY, locale);
 }
 
 // Prayer-body language: the Latin, the Latin with the translation under each
@@ -648,17 +645,12 @@ const PRAYER_LANGUAGES: readonly PrayerLanguage[] = ["latin", "both", "translati
 const PRAYER_LANGUAGE_STORAGE_KEY = "ruzenec_prayer_language";
 
 export function loadSavedPrayerLanguage(): PrayerLanguage | null {
-  try {
-    const raw = localStorage.getItem(PRAYER_LANGUAGE_STORAGE_KEY);
-    if ((PRAYER_LANGUAGES as readonly string[]).includes(raw ?? "")) return raw as PrayerLanguage;
-  } catch {}
-  return null;
+  const raw = readKey(PRAYER_LANGUAGE_STORAGE_KEY);
+  return (PRAYER_LANGUAGES as readonly string[]).includes(raw ?? "") ? raw as PrayerLanguage : null;
 }
 
 export function savePrayerLanguage(lang: PrayerLanguage): void {
-  try {
-    localStorage.setItem(PRAYER_LANGUAGE_STORAGE_KEY, lang);
-  } catch {}
+  writeKey(PRAYER_LANGUAGE_STORAGE_KEY, lang);
 }
 
 // Whether the Latin side of the header's La | Cz switch shows the translation
@@ -668,16 +660,11 @@ export function savePrayerLanguage(lang: PrayerLanguage): void {
 const INTERLINEAR_STORAGE_KEY = "ruzenec_interlinear";
 
 export function loadSavedInterlinear(): boolean {
-  try {
-    const raw = localStorage.getItem(INTERLINEAR_STORAGE_KEY);
-    if (raw !== null) return raw === "1";
-    return localStorage.getItem(PRAYER_LANGUAGE_STORAGE_KEY) === "both";
-  } catch {}
-  return false;
+  const raw = readKey(INTERLINEAR_STORAGE_KEY);
+  if (raw !== null) return raw === "1";
+  return readKey(PRAYER_LANGUAGE_STORAGE_KEY) === "both";
 }
 
 export function saveInterlinear(on: boolean): void {
-  try {
-    localStorage.setItem(INTERLINEAR_STORAGE_KEY, on ? "1" : "0");
-  } catch {}
+  writeFlag(INTERLINEAR_STORAGE_KEY, on);
 }

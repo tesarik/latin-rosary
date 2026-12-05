@@ -1,3 +1,4 @@
+import { readKey, writeKey } from "./kv";
 // Light/dark theme preference. The palette itself lives in CSS custom
 // properties (see index.css); this module only decides which one is active by
 // toggling `data-theme` on <html>. Persisted under its own localStorage key
@@ -15,17 +16,12 @@ export function systemTheme(): Theme {
 }
 
 export function loadSavedTheme(): Theme | null {
-  try {
-    const t = localStorage.getItem(THEME_STORAGE_KEY);
-    if (t === "light" || t === "dark") return t;
-  } catch {}
-  return null;
+  const t = readKey(THEME_STORAGE_KEY);
+  return t === "light" || t === "dark" ? t : null;
 }
 
 export function saveTheme(theme: Theme): void {
-  try {
-    localStorage.setItem(THEME_STORAGE_KEY, theme);
-  } catch {}
+  writeKey(THEME_STORAGE_KEY, theme);
 }
 
 // Sets data-theme on <html>; the browser bar's colour follows from the look

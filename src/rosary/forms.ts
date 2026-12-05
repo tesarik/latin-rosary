@@ -1,4 +1,4 @@
-import { loadFlag, saveFlag } from "./prefs";
+import { readFlag, writeFlag } from "./kv";
 
 // The prayers whose optional prayers make another form of them: the Chaplet of
 // Divine Mercy (the prescribed prayers, or with the optional ones — 63 or 69
@@ -38,8 +38,8 @@ export const isFullForm = (key: string): boolean => NAMES.some((n) => key === FO
 export const formKey = <N extends FormName>(name: N, full: boolean): FormKey<N> =>
   (full ? FORMS[name].full : FORMS[name].short) as FormKey<N>;
 
-export const loadFormFull = (name: FormName): boolean => loadFlag(FORMS[name].storageKey, false);
-export const saveFormFull = (name: FormName, full: boolean): void => saveFlag(FORMS[name].storageKey, full);
+export const loadFormFull = (name: FormName): boolean => readFlag(FORMS[name].storageKey, false);
+export const saveFormFull = (name: FormName, full: boolean): void => writeFlag(FORMS[name].storageKey, full);
 
 // The form a tap on the prayer opens. A kept place in either form wins over
 // the switch, so flipping it never strands a half-prayed one: of two kept

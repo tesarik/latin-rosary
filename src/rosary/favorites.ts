@@ -1,4 +1,5 @@
 import { isMenuKey, type MenuKey } from "./menu";
+import { readJson, writeJson } from "./kv";
 
 // The prayers starred from the prayer header, shown in the start screen's
 // Favourites card in the order they were starred. User data like the plans:
@@ -21,19 +22,12 @@ export function sanitizeFavorites(raw: unknown): MenuKey[] {
 }
 
 export function loadFavorites(): MenuKey[] {
-  try {
-    const raw = localStorage.getItem(FAVORITES_STORAGE_KEY);
-    return raw ? sanitizeFavorites(JSON.parse(raw)) : [];
-  } catch {
-    return [];
-  }
+  const raw = readJson(FAVORITES_STORAGE_KEY);
+  return raw === undefined ? [] : sanitizeFavorites(raw);
 }
 
 export function saveFavorites(keys: readonly MenuKey[]): void {
-  try {
-    if (keys.length === 0) localStorage.removeItem(FAVORITES_STORAGE_KEY);
-    else localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(keys));
-  } catch {}
+  writeJson(FAVORITES_STORAGE_KEY, keys.length === 0 ? null : keys);
 }
 
 // Stars an unstarred key (at the end) or unstars a starred one.
