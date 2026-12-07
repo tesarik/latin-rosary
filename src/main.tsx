@@ -5,6 +5,7 @@ import ErrorBoundary from "./rosary/ErrorBoundary";
 import { initAnalytics } from "./rosary/analytics";
 import { detectLocale, loadSavedLocale } from "./rosary/i18n";
 import { preloadTranslations } from "./rosary/translations";
+import { preloadDeferred } from "./rosary/deferred";
 // EB Garamond for the prayer body, bundled with the app (@fontsource) rather
 // than fetched from Google Fonts: same-origin files are cached by the service
 // worker, so the font works offline, and no visitor's IP goes to a third party.
@@ -27,6 +28,8 @@ for (const face of ["400", "italic 400", "500", "600"]) {
 // The prayer translations are loaded on demand (translations.ts): the shown
 // language's at once, the others when idle, so they are cached for offline.
 preloadTranslations(loadSavedLocale() ?? detectLocale());
+// So are the Settings tab, the plans, Help and About (deferred.tsx).
+preloadDeferred();
 
 const root = document.getElementById("root");
 if (!root) throw new Error("#root element not found");

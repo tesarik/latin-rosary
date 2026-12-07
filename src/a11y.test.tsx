@@ -3,11 +3,12 @@
 // buttons and fields, valid ARIA, unique ids, landmarks and headings. jsdom
 // lays nothing out, so axe cannot measure colour contrast here; that, and
 // what a screen reader actually says, still need a real browser.
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import axe from "axe-core";
 import Rosary from "./Rosary";
 import { STRINGS } from "./rosary/i18n";
+import { preloadDeferred } from "./rosary/deferred";
 
 const t = STRINGS.en;
 
@@ -18,6 +19,9 @@ async function violations(): Promise<string[]> {
   });
   return result.violations.flatMap((v) => v.nodes.map((n) => `${v.id}: ${n.html.slice(0, 120)}`));
 }
+
+// The Settings tab, the plans and the dialogs load in chunks of their own.
+beforeAll(() => preloadDeferred("now"));
 
 beforeEach(() => {
   localStorage.clear();

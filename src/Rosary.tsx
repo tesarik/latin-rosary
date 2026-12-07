@@ -25,7 +25,7 @@ import OptionSwitch from "./rosary/OptionSwitch";
 import { noteFor, OPTIONAL_NOTES } from "./rosary/notes";
 import { isMenuKey } from "./rosary/menu";
 import MysteryMenu from "./rosary/MysteryMenu";
-import PlansScreen from "./rosary/PlansScreen";
+import { PlansScreen } from "./rosary/deferred";
 import UpdateToast from "./rosary/UpdateToast";
 import { askConfirm } from "./rosary/ConfirmDialog";
 import { useServiceWorkerUpdate } from "./rosary/useServiceWorkerUpdate";
