@@ -109,7 +109,7 @@ On the PR branch, commit `chore: release X.Y.Z`: `npm version X.Y.Z --no-git-tag
 - `src/rosary/`:
   - Prayer data (`prayers.ts`; the texts in `prayers.la.ts`, `prayers.cs.ts`, `prayers.en.ts`), the prayer sets (`sets.ts`) and how they are built (`sequence.ts`), litany parsing (`litany.ts`), navigation and persistence logic (`navigation.ts`, `storage.ts`), the optional prayers' forms (`forms.ts`), plans (`plans.ts`), and the static prayer pages and sitemap (`staticPages.ts`).
   - The components: the start screen (`MysteryMenu` and its tabs), the prayer screen (`PrayerHeader`, `PrayerCard`, `RosaryBeads`, `PrayerSections`, `PrayerNav`), `PlansScreen`, and the dialogs.
-  - Unit tests: `*.test.ts`. Component tests (`src/Rosary.test.tsx`, React Testing Library in jsdom) drive the start screen and the prayer screen as a user would.
+  - Unit tests: `*.test.ts`. Component tests (`src/Rosary.test.tsx`, React Testing Library in jsdom) drive the start screen and the prayer screen as a user would; `src/a11y.test.tsx` checks every screen with axe-core.
 - `src/main.tsx`: the entry point, with an error boundary around the app.
 - `public/icons/*.webp`: the paintings on the start screen's mystery-set and chaplet tiles, rendered from `art/menu-icons/` by `python3 scripts/render-menu-icons.py`.
 - `public/missal/*.webp`: the Misál look's woodcuts (public domain, from 1880s Roman missals), rendered from `art/missal/` by `python3 scripts/render-missal-art.py`.
