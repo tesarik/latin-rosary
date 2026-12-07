@@ -4,6 +4,10 @@ import path from "node:path";
 import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { buildStaticPages } from "./src/rosary/staticPages";
+// The static pages are built from the app's own modules, which import each
+// other without a file extension. Vite's default config loader handles that
+// but warns that its planned `native` loader won't, so the npm scripts run
+// the `runner` loader (Vite's own resolver, no warning, the same output).
 
 // Stamps `__SW_VERSION__` in dist/sw.js with `<pkg.version>-<build-id>` so each
 // production build gets its own Cache Storage bucket and stale assets are
