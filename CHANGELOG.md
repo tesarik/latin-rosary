@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.47.0]
+
 ### Changed
 - **The app starts faster on a first visit:** the prayer texts load beside the start screen instead of before it, and so do the Settings tab, the plans, Help and About, so there is less to download before it appears.
 - **Easier with a screen reader:** every screen marks its main content and its header bar, so a reader can jump straight to them.
