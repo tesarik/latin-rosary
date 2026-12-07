@@ -25,7 +25,7 @@ import OptionSwitch from "./rosary/OptionSwitch";
 import { noteFor, OPTIONAL_NOTES } from "./rosary/notes";
 import { isMenuKey } from "./rosary/menu";
 import MysteryMenu from "./rosary/MysteryMenu";
-import PlansScreen from "./rosary/PlansScreen";
+import { PlansScreen } from "./rosary/deferred";
 import UpdateToast from "./rosary/UpdateToast";
 import { askConfirm } from "./rosary/ConfirmDialog";
 import { useServiceWorkerUpdate } from "./rosary/useServiceWorkerUpdate";
@@ -484,7 +484,7 @@ export default function Rosary() {
           inside, so a long prayer never scrolls the progress, or the card's
           rounded top, out of view. Landscape (a phone on its side, a tablet):
           the progress gets a column of its own on the left, beside the card. */}
-      <div
+      <main
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
         style={{ flex: 1, minHeight: 0, display: "flex", flexDirection: wide ? "row" : "column" }}
@@ -520,7 +520,7 @@ export default function Rosary() {
         }}>
           {card}
         </div>
-      </div>
+      </main>
 
       <PrayerNav
         accentColor={accentColor}

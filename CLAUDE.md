@@ -8,14 +8,15 @@ Where each prayer text comes from, and which texts are our own: `docs/sources.md
 
 - React 19 + Vite 8 (Rolldown; Node 22+), TypeScript strict (`tsconfig.app.json` for the app, `tsconfig.node.json` for `vite.config.ts`, which has the `DOM` lib because it imports app modules to build the static pages).
 - **No CSS framework, no router, no state library — on purpose.** Styling is inline `style={{…}}`; the only stylesheet, `src/index.css`, holds the reset and the theme/look tokens (CSS custom properties).
-- Vitest: pure logic in `*.test.ts` (node), screens in `src/Rosary.test.tsx` (React Testing Library, jsdom, driven as a user would, in English).
+- Vitest: pure logic in `*.test.ts` (node), screens in `src/Rosary.test.tsx` (React Testing Library, jsdom, driven as a user would, in English), axe-core over every screen in `src/a11y.test.tsx` (no colour contrast in jsdom).
 - PWA: `public/sw.js` is network-first for navigations but gives up after `NAV_TIMEOUT_MS` (3 s) and shows the kept page (dropping the late answer, so the kept `index.html` always matches the kept assets), cache-first for assets. Navigations are never served from cache alone. The cache is `ruzenec-<version>-<timestamp>` (the `swVersion()` plugin rewrites `__SW_VERSION__`); `activate` drops only other `ruzenec-*` buckets. The app registers `sw.js?v=<version>` with `updateViaCache: "none"`, because the CDN keeps `sw.js` three days. The SW never `skipWaiting()`s on its own: `useServiceWorkerUpdate` shows `UpdateToast`, which posts `SKIP_WAITING`, and a one-time `controllerchange` reload swaps the assets.
 - Static site; sub-path from `BASE_PATH`, absolute URLs from `SITE_URL` (both in the gitignored `.env`). Everything (manifest, icons, SW scope) flows from `import.meta.env.BASE_URL`.
 
 ## File map
 
 Entry and orchestration:
-- `src/main.tsx` — mounts `<Rosary />` in `ErrorBoundary`; imports and preloads the EB Garamond faces; `preloadTranslations`; `initAnalytics`.
+- `src/main.tsx` — mounts `<Rosary />` in `ErrorBoundary`; imports and preloads the EB Garamond faces; `preloadTranslations`, `preloadDeferred`; `initAnalytics`.
+- `src/rosary/deferred.tsx` — the Settings tab, the plans screen, Help and About in chunks of their own, fetched when idle (the SW caches only what is fetched, so a new deferred part must be preloaded there too, or it is missing offline). Screen tests `preloadDeferred("now")` first.
 - `src/Rosary.tsx` — the app: start screen, plans screen or prayer screen. Ties the hooks together with what the screen does around them: hints, welcome card, analytics, vibration, swipes, keyboard, wake lock, the label chip.
 - `src/rosary/usePrefs.ts` — every lasting preference with storing setters and the effects that apply them (`data-theme`, `data-look`, `<html lang>`, title); builds the `PrayerSettings` object.
 - `src/rosary/useUserData.ts` — plans, favourites, intentions (user data).
@@ -113,8 +114,8 @@ Outside `src/`: `public/sw.js`, `public/manifest.webmanifest` (four shortcuts, L
 - **Sources:** every text is transcribed from a trustworthy source unless `docs/sources.md` marks it ours. A text of ours gets a banner comment in `prayers.la.ts` (or the translation's file), a note in `notes.ts` and a row in `docs/sources.md`. Never add an unsourced text without flagging it.
 - **Spelling:** Latin diacritics (acute accents, æ, œ) are part of the text — preserve them exactly. Czech capitals follow the Latin (*Duch Svatý*, *Stvořitel*; pronouns for God lower-case: *tě prosíme*), except the Salve Regína's *k Tobě voláme*.
 - **Break points** `{/}` go right before a word, at matching places in the Latin and every translation; a text shared by several prayers is marked everywhere.
-- **App code must not import `prayers.la.ts`, the translation tables or `allTranslations.ts`** directly (they would land in the main chunk); use `translations.ts`. Only the static pages and the tests may.
+- **App code must not import `prayers.la.ts`, the translation tables or `allTranslations.ts`** directly (they would land in the main chunk); use `translations.ts`. Only the static pages and the tests may. Likewise the parts in `deferred.tsx` are imported from there, never directly.
 - Static pages stay plain HTML strings with no client script beyond the theme; everything interpolated goes through `escape`; don't change a slug lightly (it comes from the Latin name and is the indexed URL).
-- Accessibility: `aria-label` on icon buttons, `aria-live="polite"` on the prayer card, `aria-hidden="true"` on decorative SVGs.
+- Accessibility: every screen has a `<main>` (and a `<header>` for its bar); `aria-label` on icon buttons, `aria-live="polite"` on the prayer card, `aria-hidden="true"` on decorative SVGs. `a11y.test.tsx` must stay clean; a new screen or dialog gets a case there.
 - `SUPPORTED_LOCALES` and the translation tables move together: a new locale needs a full `prayers.<xx>.ts`, listed in `translations.ts` and `allTranslations.ts`, a flag, `PAGE_STRINGS` and `HELP` entries (all enforced by the types).
 - No gamification (streaks, stats, badges).

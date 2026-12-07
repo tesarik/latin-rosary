@@ -100,7 +100,7 @@ export default function PlansScreen({ plans, onChange, onStart, onClose, resume,
         onBack={() => (draft ? setDraft(null) : onClose())}
       />
 
-      <div style={{ maxWidth: 420, margin: "0 auto", padding: "16px 16px 32px", display: "flex", flexDirection: "column", gap: 12 }}>
+      <main style={{ maxWidth: 420, margin: "0 auto", padding: "16px 16px 32px", display: "flex", flexDirection: "column", gap: 12 }}>
         {draft ? (
           <PlanEditor draft={draft} onDraftChange={setDraft} onSave={commit} onNotice={setToast} locale={locale} />
         ) : (
@@ -145,7 +145,7 @@ export default function PlansScreen({ plans, onChange, onStart, onClose, resume,
 
           </>
         )}
-      </div>
+      </main>
 
       {toast && (
         <div
@@ -186,7 +186,7 @@ function Header({ title, backLabel, backAria, onBack, theme }: {
   // rule, or Základ's solid bar.
   const hs = headerStyles(ink(PLAN_COLOR), theme, true);
   return (
-    <div style={{
+    <header style={{
       ...hs.bar,
       padding: "16px 20px",
       display: "flex",
@@ -225,7 +225,7 @@ function Header({ title, backLabel, backAria, onBack, theme }: {
       </div>
       {/* Spacer keeps the title optically centred against the back button. */}
       <div aria-hidden="true" style={{ width: 44, flexShrink: 0 }} />
-    </div>
+    </header>
   );
 }
 

@@ -2,13 +2,17 @@
 // Component tests: the start screen and the prayer screen rendered in jsdom,
 // driven as a user would — what a first launch shows and how the one-time
 // hints come and go. The pure logic behind them has its own tests.
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import Rosary from "./Rosary";
 import { STRINGS } from "./rosary/i18n";
+import { preloadDeferred } from "./rosary/deferred";
 import { HINT_JUMP_FROM, HINT_KEEP_FROM } from "./rosary/prefs";
 
 const t = STRINGS.en;
+
+// The Settings tab, the plans and the dialogs load in chunks of their own.
+beforeAll(() => preloadDeferred("now"));
 
 beforeEach(() => {
   localStorage.clear();

@@ -5,8 +5,6 @@ import { STRINGS, type Locale } from "./i18n";
 import type { PrayerSetKey } from "./navigation";
 import type { Theme } from "./theme";
 import type { ResumeInfo } from "./ResumeLine";
-import AboutDialog from "./AboutDialog";
-import HelpDialog from "./HelpDialog";
 import { ui } from "./fonts";
 import type { PrayerSettings } from "./SettingsMenu";
 import type { UiScale } from "./uiScale";
@@ -15,7 +13,7 @@ import { footerLink } from "./menuStyles";
 import RosaryTab from "./RosaryTab";
 import PrayersTab from "./PrayersTab";
 import MineTab from "./MineTab";
-import SettingsTab from "./SettingsTab";
+import { AboutDialog, HelpDialog, SettingsTab } from "./deferred";
 
 type Props = {
   onStart: (key: PrayerSetKey) => void;
@@ -84,7 +82,7 @@ export default function MysteryMenu({ onStart, onStartAt, resume, continueWith, 
 
 
   return (
-    <div style={{
+    <main style={{
       minHeight: "100vh",
       background: "var(--bg)",
       display: "flex",
@@ -131,6 +129,6 @@ export default function MysteryMenu({ onStart, onStartAt, resume, continueWith, 
 
       {aboutOpen && <AboutDialog locale={locale} onClose={() => setAboutOpen(false)} />}
       {helpOpen && <HelpDialog locale={locale} onClose={() => setHelpOpen(false)} />}
-    </div>
+    </main>
   );
 }
