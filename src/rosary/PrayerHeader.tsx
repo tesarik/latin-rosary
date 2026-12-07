@@ -57,7 +57,7 @@ export default function PrayerHeader({
   const t = STRINGS[locale];
   const hs = headerStyles(accentColor, theme, kind !== "rosary");
   return (
-    <div style={{ position: "sticky", top: 0, zIndex: 10 }}>
+    <header style={{ position: "sticky", top: 0, zIndex: 10 }}>
       <div style={{ ...hs.bar, padding: "10px 14px 12px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <button
@@ -148,6 +148,6 @@ export default function PrayerHeader({
           }} />
         </div>
       )}
-    </div>
+    </header>
   );
 }

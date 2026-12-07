@@ -484,7 +484,7 @@ export default function Rosary() {
           inside, so a long prayer never scrolls the progress, or the card's
           rounded top, out of view. Landscape (a phone on its side, a tablet):
           the progress gets a column of its own on the left, beside the card. */}
-      <div
+      <main
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
         style={{ flex: 1, minHeight: 0, display: "flex", flexDirection: wide ? "row" : "column" }}
@@ -520,7 +520,7 @@ export default function Rosary() {
         }}>
           {card}
         </div>
-      </div>
+      </main>
 
       <PrayerNav
         accentColor={accentColor}

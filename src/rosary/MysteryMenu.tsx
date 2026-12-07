@@ -84,7 +84,7 @@ export default function MysteryMenu({ onStart, onStartAt, resume, continueWith, 
 
 
   return (
-    <div style={{
+    <main style={{
       minHeight: "100vh",
       background: "var(--bg)",
       display: "flex",
@@ -131,6 +131,6 @@ export default function MysteryMenu({ onStart, onStartAt, resume, continueWith, 
 
       {aboutOpen && <AboutDialog locale={locale} onClose={() => setAboutOpen(false)} />}
       {helpOpen && <HelpDialog locale={locale} onClose={() => setHelpOpen(false)} />}
-    </div>
+    </main>
   );
 }
