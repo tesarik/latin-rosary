@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.48.0]
+
+### Changed
+- **Works offline from the first visit:** the app keeps everything it needs as soon as it is first opened. Before, it worked offline only from the second visit.
+- **Easier to read in every look:** the Glorious mysteries' yellow and the golds of the Mass and the Blessed Sacrament have dark text on their headers and buttons, coloured text is darker where it was too light, and the language switch, the line under *Next*, the grey captions, and a few buttons and links in the dark theme have more contrast (WCAG AA throughout).
+
 ## [0.47.0]
 
 ### Changed

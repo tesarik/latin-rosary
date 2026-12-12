@@ -3,11 +3,45 @@
 const PREFIX = "ruzenec-";
 const CACHE = PREFIX + "__SW_VERSION__";
 
+// What the app needs to work offline, listed at build time (the swVersion
+// plugin in vite.config.ts fills in the comment): the page, every script and
+// stylesheet, the Latin faces of the font, the start screen's pictures. Empty
+// when unbuilt.
+const PRECACHE = [/*__SW_PRECACHE__*/];
+
 // Deliberately no skipWaiting() here: a new build stays in the "waiting" state
 // until the user accepts the in-app "update available" prompt, which posts the
 // SKIP_WAITING message below. (On a first-ever install there is no active
 // worker, so activation happens immediately anyway.)
-self.addEventListener("install", () => {});
+// Installing fetches the whole app at once. Kept only on use, a first visit
+// would keep nothing: its page isn't this worker's yet, so what it loads
+// passes the worker by, and the app would work offline only from the second
+// visit. An update installs the same way, while waiting.
+self.addEventListener("install", (event) => {
+  event.waitUntil(precache());
+});
+
+// One file that fails doesn't fail the install: it is fetched (and kept) on
+// use. `no-cache` revalidates, so a file the browser has just loaded comes
+// back as a cheap 304. The page is kept only if it is this build's (every
+// script it names is listed), or offline it would ask for assets never kept.
+async function precache() {
+  const cache = await caches.open(CACHE);
+  const listed = new Set(PRECACHE);
+  await Promise.all(PRECACHE.map(async (url) => {
+    try {
+      if (await cache.match(url, { ignoreVary: true })) return;
+      const res = await fetch(url, { cache: "no-cache" });
+      if (!res.ok) return;
+      if ((res.headers.get("content-type") || "").includes("text/html")) {
+        const html = await res.clone().text();
+        const scripts = html.match(/[^"'\s]*\/assets\/[^"'\s]+\.js/g) || [];
+        if (!scripts.every((s) => listed.has(new URL(s, self.registration.scope).pathname))) return;
+      }
+      await cache.put(url, res);
+    } catch {}
+  }));
+}
 
 self.addEventListener("message", (event) => {
   if (event.data && event.data.type === "SKIP_WAITING") self.skipWaiting();
@@ -34,8 +68,11 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  // `ignoreVary`: a server's Vary (Origin, User-Agent) would hide a kept file
+  // from a request that differs in it (a module script carries Origin, the
+  // install's fetch didn't); every asset's name is its content's hash.
   event.respondWith(
-    caches.match(req).then((cached) => {
+    caches.match(req, { ignoreVary: true }).then((cached) => {
       if (cached) return cached;
       return fetch(req).then((res) => {
         if (res.ok && (res.type === "basic" || res.type === "cors")) {
@@ -59,7 +96,8 @@ const NAV_TIMEOUT_MS = 3000;
 
 async function keptPage(req) {
   const base = new URL(self.registration.scope).pathname;
-  return (await caches.match(req)) || (await caches.match(base + "index.html")) || (await caches.match(base));
+  const o = { ignoreVary: true };
+  return (await caches.match(req, o)) || (await caches.match(base + "index.html", o)) || (await caches.match(base, o));
 }
 
 async function navigate(req) {

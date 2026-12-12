@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { accentText, type Theme } from "./theme";
 import { STRINGS, type Locale } from "./i18n";
 import { CARD, ui } from "./fonts";
 import { ink } from "./look";
@@ -10,10 +11,12 @@ import { applyBackup, exportBackup, parseBackup, summarizeBackup } from "./backu
 // plans, favourites, kept places, settings — to a JSON file, and back. Loading
 // adds and never deletes (backup.ts), then reloads the page so every screen
 // reads the merged data.
-export default function BackupCard({ locale }: { locale: Locale }) {
+export default function BackupCard({ locale, theme }: { locale: Locale; theme: Theme }) {
   const t = STRINGS[locale];
   const fileInput = useRef<HTMLInputElement | null>(null);
   const color = ink(PLAN_COLOR);
+  // The plans' colour as the buttons' text, legible in the dark theme too.
+  const text = accentText(color, theme);
 
   const save = () => {
     const blob = new Blob([exportBackup()], { type: "application/json" });
@@ -50,7 +53,7 @@ export default function BackupCard({ locale }: { locale: Locale }) {
     borderRadius: 10,
     border: "1px solid var(--border-strong)",
     background: "var(--surface)",
-    color,
+    color: text,
     fontFamily: "Arial, sans-serif",
     fontSize: ui(14),
     fontWeight: 600,

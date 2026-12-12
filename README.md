@@ -52,7 +52,7 @@ A small, offline-friendly web app for praying the rosary and other prayers in La
 
 - Czech and English interface, picked from the browser and switchable on the start screen.
 - Light and dark themes; follows the system until you choose.
-- **PWA**: installable, works offline, and offers an in-app update when a new version is deployed.
+- **PWA**: installable, works offline from the first visit, and offers an in-app update when a new version is deployed.
 - Prayer text set in **EB Garamond**, bundled with the app so it works offline and nothing is loaded from Google; UI in Arial.
 - Screen-reader friendly: ARIA labels on controls and a live region around the prayer text.
 
