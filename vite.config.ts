@@ -15,18 +15,37 @@ import { buildStaticPages } from "./src/rosary/staticPages";
 // registers `sw.js?v=<version>`: the hosting's CDN keeps sw.js for days
 // whatever the browser asks, so under one URL a new build went unseen (no
 // update prompt) until the CDN's copy expired. A new build is a new URL.
-function swVersion(version: string): Plugin {
+// Also lists what the worker fetches on install (`/*__SW_PRECACHE__*/`, see
+// precacheList), so the app works offline from the first visit.
+function swVersion(version: string, base: string, iconV: string): Plugin {
   return {
     name: "sw-version",
     apply: "build",
-    writeBundle(options) {
+    writeBundle(options, bundle) {
       const outDir = options.dir ?? "dist";
       const swPath = path.join(outDir, "sw.js");
       if (!fs.existsSync(swPath)) return;
-      const content = fs.readFileSync(swPath, "utf-8").replace(/__SW_VERSION__/g, version);
+      const list = precacheList(Object.keys(bundle), base, iconV).map((u) => JSON.stringify(u)).join(", ");
+      const content = fs.readFileSync(swPath, "utf-8")
+        .replace(/__SW_VERSION__/g, version)
+        .replace("/*__SW_PRECACHE__*/", list);
       fs.writeFileSync(swPath, content);
     },
   };
+}
+
+// The app's page, every script and stylesheet, the font's Latin and Latin
+// Extended faces (the other scripts' subsets are never used), and the
+// pictures of the start screen and the About dialog, with their fingerprint
+// as the app asks for them. Not the Misál's woodcuts (850 kB, one look only:
+// kept on use) nor the static prayer pages.
+function precacheList(files: string[], base: string, iconV: string): string[] {
+  const assets = files
+    .filter((f) => /^assets\/.+\.(js|css)$/.test(f) || /^assets\/eb-garamond-latin(-ext)?-.+\.woff2$/.test(f))
+    .sort();
+  const pictures = ["heart-192.webp", "icon-48.png", ...fs.readdirSync("public/icons").map((f) => `icons/${f}`)]
+    .map((f) => `${f}?v=${iconV}`);
+  return [base, ...[...assets, ...pictures].map((f) => base + f)];
 }
 
 // A fingerprint of the app's pictures: the icons, the heart and the start
@@ -127,6 +146,6 @@ export default defineConfig(({ mode }) => {
         },
       },
     },
-    plugins: [react(), swVersion(swV), iconVersion(iconV), appUrl(env.SITE_URL, base), staticPages(env.SITE_URL, base, iconV)],
+    plugins: [react(), swVersion(swV, base, iconV), iconVersion(iconV), appUrl(env.SITE_URL, base), staticPages(env.SITE_URL, base, iconV)],
   };
 });
