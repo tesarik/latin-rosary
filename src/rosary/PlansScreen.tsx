@@ -15,7 +15,7 @@ import {
   type Plan,
 } from "./plans";
 import type { PrayerSetKey } from "./navigation";
-import type { Theme } from "./theme";
+import { accentText, type Theme } from "./theme";
 import ResumeLine, { type ResumeInfo } from "./ResumeLine";
 import { askConfirm } from "./ConfirmDialog";
 import PlanEditor from "./PlanEditor";
@@ -133,7 +133,7 @@ export default function PlansScreen({ plans, onChange, onStart, onClose, resume,
                 borderRadius: 16,
                 border: "1.5px dashed var(--border-strong)",
                 background: "transparent",
-                color: ink(PLAN_COLOR),
+                color: accentText(ink(PLAN_COLOR), theme),
                 fontFamily: "Arial, sans-serif",
                 fontSize: ui(16),
                 fontWeight: 600,

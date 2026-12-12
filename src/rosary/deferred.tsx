@@ -3,9 +3,9 @@ import { useEffect, useState, type ComponentType } from "react";
 // Parts of the app the start screen doesn't need at once — the Settings tab,
 // the plans, Help and About — in chunks of their own, so the first visit
 // downloads less. They are fetched when the browser is idle (preloadDeferred,
-// from main.tsx), which also puts them in the service worker's cache for
-// offline use: the worker keeps what is fetched, it doesn't precache. Opened
-// before they arrive, they render nothing until they do (a moment, at most).
+// from main.tsx), so they open at once; offline, the service worker has them
+// (it keeps the whole app on install). Opened before they arrive, they render
+// nothing until they do (a moment, at most).
 // Not React.lazy: that suspends on every first render, even of a chunk
 // already loaded, while these render at once once loaded.
 function deferred<P extends object>(load: () => Promise<{ default: ComponentType<P> }>) {

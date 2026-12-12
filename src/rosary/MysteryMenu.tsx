@@ -127,7 +127,7 @@ export default function MysteryMenu({ onStart, onStartAt, resume, continueWith, 
 
       <TabBar tab={tab} onChange={selectTab} locale={locale} />
 
-      {aboutOpen && <AboutDialog locale={locale} onClose={() => setAboutOpen(false)} />}
+      {aboutOpen && <AboutDialog locale={locale} theme={theme} onClose={() => setAboutOpen(false)} />}
       {helpOpen && <HelpDialog locale={locale} onClose={() => setHelpOpen(false)} />}
     </main>
   );

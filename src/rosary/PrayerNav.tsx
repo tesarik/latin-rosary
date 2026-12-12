@@ -1,6 +1,6 @@
 import type React from "react";
 import { STRINGS, type Locale } from "./i18n";
-import { accentText, type Theme } from "./theme";
+import { accentText, onAccent, type Theme } from "./theme";
 import { ui } from "./fonts";
 
 type Props = {
@@ -109,13 +109,14 @@ export default function PrayerNav({ accentColor, theme, locale, atStart, atEnd, 
               maxWidth: 230,
               padding: nextLabel ? "7px 28px" : "14px 40px",
               background: accentColor,
+              color: onAccent(accentColor),
               boxShadow: `0 4px 16px ${accentColor}40`,
               transition: "all 0.2s ease",
             }}
           >
             <div>{t.next}</div>
             {nextLabel && (
-              <div style={{ fontSize: ui(12), fontWeight: 400, opacity: 0.9, marginTop: 2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+              <div style={{ fontSize: ui(12), fontWeight: 400, marginTop: 2, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                 {nextLabel}
               </div>
             )}
@@ -128,6 +129,7 @@ export default function PrayerNav({ accentColor, theme, locale, atStart, atEnd, 
               ...MAIN_BUTTON,
               padding: "14px 40px",
               background: accentColor,
+              color: onAccent(accentColor),
               boxShadow: `0 4px 16px ${accentColor}40`,
             }}
           >

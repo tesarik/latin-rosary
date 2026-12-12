@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { ui } from "./fonts";
-import { accentText, type Theme } from "./theme";
+import { accentText, onAccent, type Theme } from "./theme";
 import { readKey, writeKey } from "./kv";
 
 // The app's look, chosen in the settings, each in a light and a dark theme:
@@ -74,13 +74,20 @@ export const iconBg = (color: string): string => (current === "missal" ? "transp
 // rosary leaves to its progress bar.
 export function headerStyles(accent: string, theme: Theme, ruled: boolean) {
   const text = accentText(accent, theme);
+  // On a solid fill of the accent: its ink (white, or near-black on the light
+  // accents), the accent itself read on white, and a tint for the buttons
+  // and the toggle that pushes the fill away from the ink, so even their
+  // labels keep their contrast.
+  const fill = onAccent(accent);
+  const onWhite = accentText(accent, "light");
   if (current === "base") {
+    const tint = fill === "#ffffff" ? "rgba(0,0,0,0.16)" : "rgba(255,255,255,0.35)";
     return {
       bar: { background: accent } as CSSProperties,
-      button: { background: "rgba(255,255,255,0.2)", color: "white" } as CSSProperties,
-      buttonOn: { background: "white", color: accent } as CSSProperties,
-      name: { color: "white", fontFamily: "Arial, sans-serif", fontSize: ui(20), lineHeight: 1.25 } as CSSProperties,
-      toggle: { wrap: "rgba(255,255,255,0.2)", wrapBorder: "none", on: "white", onInk: accent, offInk: "rgba(255,255,255,0.85)" },
+      button: { background: tint, color: fill } as CSSProperties,
+      buttonOn: { background: "white", color: onWhite } as CSSProperties,
+      name: { color: fill, fontFamily: "Arial, sans-serif", fontSize: ui(20), lineHeight: 1.25 } as CSSProperties,
+      toggle: { wrap: tint, wrapBorder: "none", on: "white", onInk: onWhite, offInk: fill },
     };
   }
   if (current === "missal") {
@@ -95,8 +102,8 @@ export function headerStyles(accent: string, theme: Theme, ruled: boolean) {
   return {
     bar: { background: "var(--surface)", borderBottom: ruled ? `3px solid ${accent}` : "none" } as CSSProperties,
     button: { background: accent + "1c", color: text } as CSSProperties,
-    buttonOn: { background: accent, color: "white" } as CSSProperties,
+    buttonOn: { background: accent, color: fill } as CSSProperties,
     name: { color: "var(--text-strong)", fontFamily: "var(--name-font)", fontSize: ui(25), lineHeight: 1.15 } as CSSProperties,
-    toggle: { wrap: accent + "1c", wrapBorder: "none", on: accent, onInk: "white", offInk: text },
+    toggle: { wrap: accent + "1c", wrapBorder: "none", on: accent, onInk: fill, offInk: text },
   };
 }

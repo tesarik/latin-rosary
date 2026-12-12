@@ -1,7 +1,7 @@
 import type React from "react";
 import { STRINGS, type Locale } from "./i18n";
 import { headerStyles, type Look } from "./look";
-import type { Theme } from "./theme";
+import { onAccent, type Theme } from "./theme";
 import { ui } from "./fonts";
 import SettingsMenu, { type PrayerSettings } from "./SettingsMenu";
 import LanguageToggle from "./LanguageToggle";
@@ -122,14 +122,14 @@ export default function PrayerHeader({
               }}
             >
               {/* A filled disc with a Garamond i cut out of it, the header
-                  showing through: white on Základ's coloured bar, the rubric
+                  showing through: the bar's ink on Základ's coloured bar, the rubric
                   red on the paper. */}
               <svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true">
                 <mask id="prayer-note-i">
                   <rect width="20" height="20" fill="white" />
                   <text x="10" y="15.2" textAnchor="middle" fontFamily="'EB Garamond', serif" fontWeight="600" fontSize="16" fill="black">i</text>
                 </mask>
-                <circle cx="10" cy="10" r="9.5" mask="url(#prayer-note-i)" style={{ fill: look === "base" ? "white" : "var(--rubric)" }} />
+                <circle cx="10" cy="10" r="9.5" mask="url(#prayer-note-i)" style={{ fill: look === "base" ? onAccent(accentColor) : "var(--rubric)" }} />
               </svg>
             </button>
           )}

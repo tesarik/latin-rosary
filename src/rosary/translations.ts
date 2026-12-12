@@ -7,7 +7,7 @@ import type { StaticPrayerType } from "./prayers";
 // apiece) are chunks of their own, so the start screen, which needs only the
 // names, doesn't wait for them. `preloadTranslations` (from main.tsx) fetches
 // the Latin and the shown language's table at once, the others when the
-// browser is idle. Fetched once, every chunk is kept by the service worker, so
+// browser is idle. The service worker keeps every chunk on install, so
 // everything works offline. The static pages and the tests, which want every
 // table at once, import prayers.la.ts and allTranslations.ts instead — the app
 // must not, or the tables would be bundled back in.

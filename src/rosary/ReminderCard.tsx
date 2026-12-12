@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { accentText, type Theme } from "./theme";
 import { STRINGS, type Locale } from "./i18n";
 import { CARD, ui } from "./fonts";
 import { ink } from "./look";
@@ -9,11 +10,13 @@ import { DEFAULT_TIME, REMINDER_PRAYERS, reminderGoogleUrl, reminderIcs, reminde
 // the Angelus, the chaplet or today's rosary at an hour of their choosing —
 // as an .ics file (Apple's and most calendars) or a Google Calendar link.
 // The app keeps nothing of it; the calendar does the reminding.
-export default function ReminderCard({ locale }: { locale: Locale }) {
+export default function ReminderCard({ locale, theme }: { locale: Locale; theme: Theme }) {
   const t = STRINGS[locale];
   const [prayer, setPrayer] = useState<ReminderPrayer>("angelus");
   const [time, setTime] = useState(DEFAULT_TIME.angelus);
   const color = ink(PLAN_COLOR);
+  // The plans' colour as the buttons' text, legible in the dark theme too.
+  const text = accentText(color, theme);
 
   const reminder = (): Reminder => ({
     prayer,
@@ -39,7 +42,7 @@ export default function ReminderCard({ locale }: { locale: Locale }) {
   };
   const button: React.CSSProperties = {
     flex: 1, minHeight: 40, padding: "8px 12px", borderRadius: 10, border: "1px solid var(--border-strong)",
-    background: "var(--surface)", color, fontFamily: "Arial, sans-serif", fontSize: ui(14), fontWeight: 600,
+    background: "var(--surface)", color: text, fontFamily: "Arial, sans-serif", fontSize: ui(14), fontWeight: 600,
     cursor: "pointer", textAlign: "center", textDecoration: "none", display: "flex", alignItems: "center", justifyContent: "center",
   };
   const label: React.CSSProperties = { display: "flex", flexDirection: "column", gap: 4, fontSize: ui(12), color: "var(--text-muted)" };

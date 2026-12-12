@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { STRINGS, type Locale } from "./i18n";
+import { accentText, type Theme } from "./theme";
 import { analyticsConfigured } from "./analytics";
 import { SERIF, ui } from "./fonts";
 import { currentLook } from "./look";
@@ -14,7 +15,6 @@ const CREATOR = {
 };
 // ───────────────────────────────────────────────────────────────────────────
 
-const linkStyle = { color: "#1565C0", textDecoration: "none" } as const;
 
 // Build timestamp (ISO, injected in vite.config.ts) formatted for the locale.
 // Returns null if the value is missing or unparsable, so the line is just omitted.
@@ -28,12 +28,14 @@ function formatBuildDate(locale: Locale): string | null {
   }
 }
 
-type Props = { locale: Locale; onClose: () => void };
+type Props = { locale: Locale; theme: Theme; onClose: () => void };
 
 // Modal "About" panel opened from the start screen. Backdrop click or Escape
 // closes it. Themed; the version is injected at build time (vite.config.ts).
-export default function AboutDialog({ locale, onClose }: Props) {
+export default function AboutDialog({ locale, theme, onClose }: Props) {
   const t = STRINGS[locale];
+  // The links in blue, lightened in the dark theme so they read on its card.
+  const linkStyle = { color: accentText("#1565C0", theme), textDecoration: "none" } as const;
   const buildDate = formatBuildDate(locale);
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);

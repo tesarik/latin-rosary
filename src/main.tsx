@@ -26,7 +26,7 @@ for (const face of ["400", "italic 400", "500", "600"]) {
 }
 
 // The prayer translations are loaded on demand (translations.ts): the shown
-// language's at once, the others when idle, so they are cached for offline.
+// language's at once, the others when idle, so a switch of language is instant.
 preloadTranslations(loadSavedLocale() ?? detectLocale());
 // So are the Settings tab, the plans, Help and About (deferred.tsx).
 preloadDeferred();
