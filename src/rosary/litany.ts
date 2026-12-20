@@ -158,3 +158,19 @@ export function parseLitany(text: string): LitanyBlock[] {
   for (const [run, list] of forms) if (run.kind === "run") run.response = bandLabel(list);
   return blocks;
 }
+
+// The blocks again, one entry per line of the text they were parsed from (a
+// run gives one per invocation, carrying its band's response and its block's
+// index), so a translation can be paired with the Latin line by line even
+// where the two parse differently — a line that is an invocation in the Latin
+// but prose in the translation, or a run that the translation splits.
+export type LitanyLine =
+  | { kind: "blank" }
+  | { kind: "plain"; line: string }
+  | { kind: "single"; invocation: string; response: string }
+  | { kind: "run"; block: number; invocation: string; response: string };
+
+export function litanyLines(blocks: LitanyBlock[]): LitanyLine[] {
+  return blocks.flatMap((b, i): LitanyLine[] =>
+    b.kind === "run" ? b.invocations.map((invocation) => ({ kind: "run", block: i, invocation, response: b.response })) : [b]);
+}

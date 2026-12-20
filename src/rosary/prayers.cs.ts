@@ -1434,12 +1434,12 @@ Beránku Boží, který snímáš hříchy světa, smiluj se nad námi.
 
 ℣ Oroduj za nás, svatá Boží Rodičko,
 ℟ aby nám Kristus dal účast na svých zaslíbeních.
-Modleme se: Všemohoucí, věčný Bože, dej nám, svým služebníkům, stálé zdraví duše i těla a na přímluvu Panny Marie obrať naše trápení v trvalou radost. Skrze Krista, našeho Pána. Amen.
+Modleme se: {/}Všemohoucí, věčný Bože, dej nám, svým služebníkům, stálé zdraví duše i těla {/}a na přímluvu Panny Marie {/}obrať naše trápení v trvalou radost. {/}Skrze Krista, našeho Pána. Amen.
 
 {r}V době adventní:{/r}
 ℣ Anděl Páně zvěstoval Panně Marii
 ℟ a ona počala z Ducha Svatého.
-Modleme se: Bože, tvé věčné Slovo se při andělově zvěstování stalo v lůně Panny Marie člověkem; vyslyš naše pokorné prosby a dej všem, kdo ji s vírou uctívají jako Bohorodičku, aby jim její přímluva u tebe stále pomáhala. Skrze Krista, našeho Pána. Amen.
+Modleme se: {/}Bože, tvé věčné Slovo se při andělově zvěstování stalo v lůně Panny Marie člověkem; {/}vyslyš naše pokorné prosby {/}a dej všem, kdo ji s vírou uctívají jako Bohorodičku, aby jim její přímluva u tebe stále pomáhala. {/}Skrze Krista, našeho Pána. Amen.
 
 {r}V době vánoční:{/r}
 ℣ Po porodu, Panno, jsi zůstala neporušená.
@@ -1504,7 +1504,7 @@ Beránku Boží, který snímáš hříchy světa, smiluj se nad námi.
 
 ℣ Ježíši tichý, srdce pokorného,
 ℟ přetvoř naše srdce podle Srdce svého.
-Modleme se: Všemohoucí věčný Bože, pohleď na Srdce svého milovaného Syna, shlédni na chvály a dostiučinění, které ti přináší za nás hříšníky; usmiř se a odpusť nám, když skrze ně prosíme o tvé milosrdenství. Neboť on s tebou žije a kraluje na věky věků. Amen.`,
+Modleme se: {/}Všemohoucí věčný Bože, pohleď na Srdce svého milovaného Syna, {/}shlédni na chvály a dostiučinění, které ti přináší za nás hříšníky; {/}usmiř se a odpusť nám, když skrze ně prosíme o tvé milosrdenství. {/}Neboť on s tebou žije a kraluje na věky věků. Amen.`,
 
   // Czech: line list sourced from prayerbook.weebly.com (Litanie k nejsvětějšímu
   // jménu Ježíš), which maps 1:1 onto the Latin above; the closing collect is
@@ -1593,7 +1593,7 @@ Beránku Boží, který snímáš hříchy světa, smiluj se nad námi, Ježíš
 
 ℣ Ježíši, uslyš nás.
 ℟ Ježíši, vyslyš nás.
-Modleme se: Pane Ježíši Kriste, jenž jsi řekl: Proste a obdržíte, hledejte a naleznete, tlucte a bude vám otevřeno, prosíme, uděl nám žádajícím vroucnost božské lásky tvé, abychom tebe celým srdcem, ústy i skutkem milovali a tebe chváliti nikdy nepřestávali. Uděl nám, Pane, abychom svaté jméno tvé ustavičně ctili a je zároveň i milovali, poněvadž nikdy vedení svého neodnímáš těm, které v pevnosti milování svého vzděláváš. Jenž žiješ a kraluješ na věky věkův. Amen.`,
+Modleme se: {/}Pane Ježíši Kriste, jenž jsi řekl: {/}Proste a obdržíte, hledejte a naleznete, tlucte a bude vám otevřeno, {/}prosíme, uděl nám žádajícím vroucnost božské lásky tvé, {/}abychom tebe celým srdcem, ústy i skutkem milovali a tebe chváliti nikdy nepřestávali. {/}Uděl nám, Pane, abychom svaté jméno tvé ustavičně ctili a je zároveň i milovali, {/}poněvadž nikdy vedení svého neodnímáš těm, které v pevnosti milování svého vzděláváš. {/}Jenž žiješ a kraluješ na věky věkův. Amen.`,
 
   // Czech: the standard Merry del Val translation, sourced from
   // ikatolici.cz/kardinal-merry-del-val-litanie-za-pokoru (which matches the
@@ -1785,7 +1785,7 @@ Beránku Boží, který snímáš hříchy světa, smiluj se nad námi.
 
 ℣ Ustanovil ho pánem domu svého.
 ℟ A správcem všeho statku svého.
-Modleme se: Bože, tys ve své nevýslovné prozřetelnosti vyvolil svatého Josefa za snoubence své nejsvětější Rodičky; dej, prosíme, ať si ho smíme mít za přímluvce v nebi, když ho na zemi uctíváme jako svého ochránce. Skrze Krista, našeho Pána. Amen.`,
+Modleme se: {/}Bože, tys ve své nevýslovné prozřetelnosti vyvolil svatého Josefa za snoubence své nejsvětější Rodičky; {/}dej, prosíme, {/}ať si ho smíme mít za přímluvce v nebi, když ho na zemi uctíváme jako svého ochránce. {/}Skrze Krista, našeho Pána. Amen.`,
 
   // Czech: transcribed from modlitba.cz (Litanie k Nejdražší Krvi Páně), the
   // standard translation. That page carries 23 of the 24 invocations — it omits
@@ -1835,7 +1835,7 @@ Beránku Boží, tys na sebe vzal hříchy světa, smiluj se nad námi.
 
 ℣ Krví svou jsi nás, Pane, vykoupil.
 ℟ A učinil jsi z nás království Boží.
-Modleme se: Všemohoucí věčný Bože, ustanovil jsi svého jednorozeného Syna Vykupitelem světa a chtěl jsi být usmířen jeho krví; prosíme tě proto: dej, ať tak uctíváme tuto cenu své spásy a její mocí jsme uchráněni všeho zla v životě časném, abychom se mohli radovat z jejích plodů v nebi. Neboť on s tebou žije a kraluje na věky věků. Amen.`,
+Modleme se: {/}Všemohoucí věčný Bože, ustanovil jsi svého jednorozeného Syna Vykupitelem světa a chtěl jsi být usmířen jeho krví; {/}prosíme tě proto: dej, ať tak uctíváme tuto cenu své spásy {/}a její mocí jsme uchráněni všeho zla v životě časném, {/}abychom se mohli radovat z jejích plodů v nebi. {/}Neboť on s tebou žije a kraluje na věky věků. Amen.`,
 
   // ---------------------------------------------------------------------------
   // Czech for the Litany of the Saints: Schallerův Římský misál (1931),
@@ -2072,16 +2072,16 @@ Pane, smiluj se nad námi. 2×`,
 ℟ I s duchem tvým.`,
 
   [PRAYER_TYPES.LITANY_SAINTS_COLLECTS]: `Modleme se.
-Bože, jehož vlastností je smilovávati se vždycky a odpouštěti, přijmi úpěnlivou modlitbu naši, aby nás a všecky služebníky tvé, které pouto hříchů svírá, slitování tvé dobrotivosti milostivě vyprostilo.
-Vyslyš, prosíme, Pane, prosby pokorně tě žádajících a vyznávajícím se tobě hříchy promiň, abys zároveň nám odpuštění daroval i pokoj.
-Nevýslovné milosrdenství své nám, Pane, laskavě prokaž, abys nás spolu i z hříchů všech vyprostil i od trestů za ně zasloužených vytrhl.
-Bože, jenž vinou urážen, pokáním však usmířen býváš, na prosby snažně prosícího lidu svého milostivě shlédni a metly hněvu svého, jichž za hříchy své zasluhujeme, odvrať.
-Všemohoucí věčný Bože, smiluj se nad služebníkem svým, Papežem naším N., a řiď jej podle laskavosti své na cestu věčné spásy, aby s tvou milostí, co se ti líbí, žádal a s veškerou silou dokonal.
-Bože, od něhož svaté touhy, pravé rady a spravedliví skutkové pocházejí, dej služebníkům svým ten pokoj, jehož svět dáti nemůže, aby i srdce naše přikázáním tvým oddána, i časy naše pod ochranou tvou po odvrácení strachu nepřátelského klidny byly.
-Spaluj ohněm Ducha Svatého ledví naše a srdce naše, Pane, abychom ti cudným tělem sloužili a čistým srdcem se líbili.
-Bože, všech věřících Stvořiteli a Vykupiteli, uděl duším svých služebníků a služebnic odpuštění všech hříchů, aby prominutí, kterého si vždycky žádali, pokornými prosbami dosáhli.
-Činy naše, prosíme, Pane, vnukáním svým předcházej a pomocí provázej, aby všecka naše modlitba a práce od tebe vždy se začínala a začata, tebou skončena byla.
-Všemohoucí věčný Bože, jenž nad živými vládneš zároveň i nad mrtvými a smilováváš se nade všemi, jež věrou a skutky jednou svými býti předvídáš: pokorně tebe vzýváme, aby ti, za něž vysílati modlitby jsme si umínili, a které buď časný věk v těle dosud zdržuje, nebo budoucí zbavené těla již přijal, na přímluvu všech Svatých tvých z milostivé dobrotivosti tvé dosáhli odpuštění všech hříchů. Skrze Pána našeho Ježíše Krista. Amen.
+Bože, jehož vlastností je smilovávati se vždycky a odpouštěti, {/}přijmi úpěnlivou modlitbu naši, {/}aby nás a všecky služebníky tvé, které pouto hříchů svírá, {/}slitování tvé dobrotivosti milostivě vyprostilo.
+Vyslyš, prosíme, Pane, prosby pokorně tě žádajících {/}a vyznávajícím se tobě hříchy promiň, {/}abys zároveň nám odpuštění daroval i pokoj.
+Nevýslovné milosrdenství své nám, Pane, laskavě prokaž, {/}abys nás spolu i z hříchů všech vyprostil {/}i od trestů za ně zasloužených vytrhl.
+Bože, jenž vinou urážen, pokáním však usmířen býváš, {/}na prosby snažně prosícího lidu svého milostivě shlédni {/}a metly hněvu svého, jichž za hříchy své zasluhujeme, odvrať.
+Všemohoucí věčný Bože, smiluj se nad služebníkem svým, Papežem naším N., {/}a řiď jej podle laskavosti své na cestu věčné spásy, {/}aby s tvou milostí, co se ti líbí, žádal {/}a s veškerou silou dokonal.
+Bože, od něhož svaté touhy, pravé rady a spravedliví skutkové pocházejí, {/}dej služebníkům svým ten pokoj, jehož svět dáti nemůže, {/}aby i srdce naše přikázáním tvým oddána, {/}i časy naše pod ochranou tvou po odvrácení strachu nepřátelského klidny byly.
+Spaluj ohněm Ducha Svatého ledví naše a srdce naše, Pane, {/}abychom ti cudným tělem sloužili {/}a čistým srdcem se líbili.
+Bože, všech věřících Stvořiteli a Vykupiteli, {/}uděl duším svých služebníků a služebnic odpuštění všech hříchů, {/}aby prominutí, kterého si vždycky žádali, pokornými prosbami dosáhli.
+Činy naše, prosíme, Pane, vnukáním svým předcházej {/}a pomocí provázej, {/}aby všecka naše modlitba a práce od tebe vždy se začínala {/}a začata, tebou skončena byla.
+Všemohoucí věčný Bože, jenž nad živými vládneš zároveň i nad mrtvými {/}a smilováváš se nade všemi, jež věrou a skutky jednou svými býti předvídáš: {/}pokorně tebe vzýváme, {/}aby ti, za něž vysílati modlitby jsme si umínili, {/}a které buď časný věk v těle dosud zdržuje, nebo budoucí zbavené těla již přijal, {/}na přímluvu všech Svatých tvých {/}z milostivé dobrotivosti tvé dosáhli odpuštění všech hříchů. {/}Skrze Pána našeho Ježíše Krista. Amen.
 
 ℣ Pán s vámi.
 ℟ I s duchem tvým.

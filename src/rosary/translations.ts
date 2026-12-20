@@ -22,13 +22,18 @@ const LOADERS: Record<Table, () => Promise<TranslationTable>> = {
 
 const loaded: Partial<Record<Table, TranslationTable>> = {};
 const pending: Partial<Record<Table, Promise<TranslationTable>>> = {};
+// Tables whose last attempt failed (no signal, a build the server no longer
+// has), and the hooks to tell when that changes.
+const failed = new Set<Table>();
+const listeners = new Set<() => void>();
+const changed = () => { for (const l of listeners) l(); };
 
 function load(table: Table): Promise<TranslationTable> {
   const done = loaded[table];
   if (done) return Promise.resolve(done);
   return (pending[table] ??= LOADERS[table]().then(
-    (texts) => (loaded[table] = texts),
-    (err) => { delete pending[table]; throw err; },
+    (texts) => { loaded[table] = texts; failed.delete(table); changed(); return texts; },
+    (err) => { delete pending[table]; failed.add(table); changed(); throw err; },
   ));
 }
 
@@ -46,14 +51,40 @@ export function preloadTranslations(first: Locale): void {
   else setTimeout(rest, 2000);
 }
 
-// A table, or undefined while it loads; re-renders once it arrives.
+// A table, or undefined while it loads; re-renders once it arrives. A load
+// that fails is tried again — at once when the app comes back to the screen
+// or the signal returns, else after a growing pause — or the card would stay
+// empty until a reload: an app reopened after a while (iOS keeps it, or
+// restarts it on a weak signal) must still find its text.
+const RETRY_MS = [1000, 3000, 10000, 30000];
+
 function useTable(table: Table): TranslationTable | undefined {
   const [, setTick] = useState(0);
   useEffect(() => {
-    if (loaded[table]) return;
+    const bump = () => setTick((n) => n + 1);
+    listeners.add(bump);
+    if (loaded[table]) return () => { listeners.delete(bump); };
     let live = true;
-    load(table).then(() => { if (live) setTick((n) => n + 1); }, () => {});
-    return () => { live = false; };
+    let tries = 0;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const attempt = () => {
+      clearTimeout(timer);
+      if (!live || loaded[table]) return;
+      load(table).catch(() => {
+        if (live) timer = setTimeout(attempt, RETRY_MS[Math.min(tries++, RETRY_MS.length - 1)]);
+      });
+    };
+    const again = () => { if (document.visibilityState !== "hidden") attempt(); };
+    window.addEventListener("online", again);
+    document.addEventListener("visibilitychange", again);
+    attempt();
+    return () => {
+      live = false;
+      clearTimeout(timer);
+      listeners.delete(bump);
+      window.removeEventListener("online", again);
+      document.removeEventListener("visibilitychange", again);
+    };
   }, [table]);
   return loaded[table];
 }
@@ -62,3 +93,6 @@ function useTable(table: Table): TranslationTable | undefined {
 export const useTranslation = (locale: Locale): TranslationTable | undefined => useTable(locale);
 // The Latin texts (the card waits for them; the search reads only names).
 export const useLatin = (): TranslationTable | undefined => useTable("la");
+// The Latin's last load failed and it isn't here (read while `useLatin`
+// re-renders on every change): the card says so, and keeps trying.
+export const latinFailed = (): boolean => failed.has("la") && !loaded.la;
