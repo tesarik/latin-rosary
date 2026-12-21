@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.48.1]
+
+### Fixed
+- **A rosary reopened after a while shows its text again:** if the prayer texts failed to load when the app came back (a weak signal), the card stayed empty. Now the app keeps trying, says so on the card, and offers *Reload*.
+- **Litanies with the translation under the Latin:** each line is followed by its translation even where the two read differently (the opening of the Litany of Humility in Czech), and the long closing prayers — the *Orémus* of the Loreto, Sacred Heart, Holy Name, St. Joseph and Precious Blood litanies and the collects of the Litany of the Saints — pair phrase by phrase, as other prayers do, instead of one paragraph under the other. The break-point marks no longer show in two Loreto prayers and the Litany of the Holy Face.
+- **The cross on *Finish*** is drawn in the button's colour on iPhones, not as a purple emoji.
+
 ## [0.48.0]
 
 ### Changed

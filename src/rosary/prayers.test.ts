@@ -13,7 +13,7 @@ import { PRAYERS_EN } from "./prayers.en";
 import { PRAYER_TRANSLATIONS } from "./allTranslations";
 import { buildChaplet, buildRosarySequence, sliceLines, type SequenceItem } from "./sequence";
 import { CHAPLETS, OTHER_PRAYER_SETS, ORDINARY_PRAYERS, LITANIES } from "./sets";
-import { parseLitany } from "./litany";
+import { litanyLines, parseLitany } from "./litany";
 import { BREAK, segments, stripBreaks } from "./breaks";
 import { SUPPORTED_LOCALES, type Locale } from "./i18n";
 import { STATE_VERSION } from "./storage";
@@ -473,6 +473,17 @@ describe("break points for the Latin with its translation under it", () => {
     }
   });
 
+  // A litany pairs line by line under the Latin; a long collect in it would
+  // stand as one paragraph over another without them.
+  it("cut every long prose line of a litany", () => {
+    for (const k of keys.filter((k) => k.startsWith("litany_"))) {
+      for (const line of PRAYERS[k].split("\n")) {
+        const block = parseLitany(stripBreaks(line))[0];
+        if (block?.kind === "plain" && !line.startsWith("℟") && line.length > 130) expect([k, line]).toEqual([k, expect.stringContaining(BREAK)]);
+      }
+    }
+  });
+
   it("sit right before a word, so removing them leaves the text as it was", () => {
     for (const k of marked) {
       for (const t of [PRAYERS[k], ...SUPPORTED_LOCALES.map((l) => PRAYER_TRANSLATIONS[l][k])]) {
@@ -505,5 +516,15 @@ describe("Latin accents", () => {
     }
     const mixed = [...forms.values()].filter((s) => s.size > 1).map((s) => [...s].join("/"));
     expect(mixed).toEqual([]);
+  });
+});
+
+describe("litany lines", () => {
+  it("give one entry per line of the text, in every language", () => {
+    for (const k of (Object.keys(PRAYERS) as (keyof typeof PRAYERS)[]).filter((k) => k.startsWith("litany_"))) {
+      for (const text of [PRAYERS[k], ...SUPPORTED_LOCALES.map((l) => PRAYER_TRANSLATIONS[l][k])]) {
+        expect([k, litanyLines(parseLitany(stripBreaks(text))).length]).toEqual([k, text.split("\n").length]);
+      }
+    }
   });
 });

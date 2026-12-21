@@ -1454,12 +1454,12 @@ Lamb of God, who takest away the sins of the world, have mercy on us.
 
 ℣ Pray for us, O holy Mother of God.
 ℟ That we may be made worthy of the promises of Christ.
-Let us pray. Grant, we beseech thee, O Lord God, that we thy servants may enjoy perpetual health of mind and body; and by the glorious intercession of blessed Mary, ever Virgin, be delivered from present sorrow and come to enjoy eternal gladness. Through Christ our Lord. Amen.
+Let us pray. {/}Grant, we beseech thee, O Lord God, that we thy servants may enjoy perpetual health of mind and body; {/}and by the glorious intercession of blessed Mary, ever Virgin, {/}be delivered from present sorrow and come to enjoy eternal gladness. {/}Through Christ our Lord. Amen.
 
 {r}In Advent:{/r}
 ℣ The Angel of the Lord declared unto Mary.
 ℟ And she conceived of the Holy Spirit.
-Let us pray. O God, who didst will that thy Word should take flesh in the womb of the blessed Virgin Mary at the message of an angel: grant to us thy suppliants, that we who believe her truly to be the Mother of God may be helped by her intercession with thee. Through Christ our Lord. Amen.
+Let us pray. {/}O God, who didst will that thy Word should take flesh in the womb of the blessed Virgin Mary at the message of an angel: {/}grant to us thy suppliants, {/}that we who believe her truly to be the Mother of God may be helped by her intercession with thee. {/}Through Christ our Lord. Amen.
 
 {r}In Christmastide:{/r}
 ℣ After childbirth thou didst remain a Virgin inviolate.
@@ -1521,7 +1521,7 @@ Lamb of God, who takest away the sins of the world, have mercy on us.
 
 ℣ Jesus, meek and humble of heart.
 ℟ Make our hearts like unto thy Heart.
-Let us pray. Almighty and eternal God, look upon the Heart of thy most beloved Son, and upon the praises and satisfaction he offers thee in the name of sinners; and to those who implore thy mercy grant pardon in the name of the same Jesus Christ thy Son, who lives and reigns with thee for ever and ever. Amen.`,
+Let us pray. {/}Almighty and eternal God, look upon the Heart of thy most beloved Son, {/}and upon the praises and satisfaction he offers thee in the name of sinners; {/}and to those who implore thy mercy grant pardon {/}in the name of the same Jesus Christ thy Son, who lives and reigns with thee for ever and ever. Amen.`,
 
   [PRAYER_TYPES.LITANY_HOLY_NAME]: `Lord, have mercy. 2×
 Christ, have mercy. 2×
@@ -1604,7 +1604,7 @@ Lamb of God, who takest away the sins of the world, have mercy on us, O Jesus.
 
 ℣ Jesus, hear us.
 ℟ Jesus, graciously hear us.
-Let us pray. O Lord Jesus Christ, who hast said: Ask and you shall receive; seek and you shall find; knock and it shall be opened to you: we beseech thee, grant to us who ask the gift of thy most divine love, that we may love thee with our whole heart, in word and in deed, and never cease to praise thee. Make us, O Lord, to have both a perpetual fear and love of thy holy name, for thou never failest to govern those whom thou dost establish in the solidity of thy love. Who livest and reignest for ever and ever. Amen.`,
+Let us pray. {/}O Lord Jesus Christ, who hast said: {/}Ask and you shall receive; seek and you shall find; knock and it shall be opened to you: {/}we beseech thee, grant to us who ask the gift of thy most divine love, {/}that we may love thee with our whole heart, in word and in deed, and never cease to praise thee. {/}Make us, O Lord, to have both a perpetual fear and love of thy holy name, {/}for thou never failest to govern those whom thou dost establish in the solidity of thy love. {/}Who livest and reignest for ever and ever. Amen.`,
 
   // Litany of Humility — like the Latin above, not a sourced original; the
   // English follows the widely circulated form, kept to the Latin's 8 + 8 + 7.
@@ -1780,7 +1780,7 @@ Lamb of God, who takest away the sins of the world, have mercy on us.
 
 ℣ He made him the lord of his house.
 ℟ And the ruler of all his possessions.
-Let us pray. O God, who in thine ineffable providence didst vouchsafe to choose blessed Joseph to be the spouse of thy most holy Mother: grant, we beseech thee, that we may deserve to have him for our intercessor in heaven, whom we venerate as our protector on earth. Through Christ our Lord. Amen.`,
+Let us pray. {/}O God, who in thine ineffable providence didst vouchsafe to choose blessed Joseph to be the spouse of thy most holy Mother: {/}grant, we beseech thee, {/}that we may deserve to have him for our intercessor in heaven, whom we venerate as our protector on earth. {/}Through Christ our Lord. Amen.`,
 
   // Litany of the Most Precious Blood — the 24 invocations of the 1960 text.
   [PRAYER_TYPES.LITANY_PRECIOUS_BLOOD]: `Lord, have mercy. 2×
@@ -1824,7 +1824,7 @@ Lamb of God, who takest away the sins of the world, have mercy on us.
 
 ℣ Thou hast redeemed us, O Lord, in thy Blood.
 ℟ And made us for our God a kingdom.
-Let us pray. Almighty and eternal God, who hast appointed thine only-begotten Son to be the Redeemer of the world, and hast willed to be appeased by his Blood: grant, we beseech thee, that we may so venerate the price of our salvation, and by its power be so defended on earth against the evils of this present life, that we may rejoice in its everlasting fruit in heaven. Through the same Christ our Lord. Amen.`,
+Let us pray. {/}Almighty and eternal God, who hast appointed thine only-begotten Son to be the Redeemer of the world, and hast willed to be appeased by his Blood: {/}grant, we beseech thee, that we may so venerate the price of our salvation, {/}and by its power be so defended on earth against the evils of this present life, {/}that we may rejoice in its everlasting fruit in heaven. {/}Through the same Christ our Lord. Amen.`,
 
   // ---------------------------------------------------------------------------
   // English for the Litany of the Saints: like the Czech beside it, OUR OWN
@@ -2053,16 +2053,16 @@ Lord, have mercy. 2×`,
 ℟ And with thy spirit.`,
 
   [PRAYER_TYPES.LITANY_SAINTS_COLLECTS]: `Let us pray.
-O God, whose property is always to have mercy and to spare: receive our petition; that we, and all thy servants who are bound by the chains of sin, may by the compassion of thy goodness be mercifully absolved.
-Graciously hear, we beseech thee, O Lord, the prayers of thy suppliants, and pardon the sins of those who confess to thee: that in thy bounty thou mayest grant us both pardon and peace.
-In thy clemency, O Lord, show unto us thine unspeakable mercy: that thou mayest both loose us from all our sins, and deliver us from the punishments which we deserve for them.
-O God, who by sin art offended and by penance pacified: mercifully regard the prayers of thy suppliant people, and turn away the scourges of thine anger, which we deserve for our sins.
-Almighty, everlasting God, have mercy upon thy servant N., our Sovereign Pontiff, and direct him according to thy clemency into the way of everlasting salvation: that by thy grace he may desire those things that are pleasing to thee, and perform them with all his strength.
-O God, from whom are holy desires, good counsels and just works: give to thy servants that peace which the world cannot give; that our hearts be set to keep thy commandments, and that being removed from the fear of our enemies, we may pass our time in peace under thy protection.
-Inflame, O Lord, our desire and heart with the fire of the Holy Spirit: that we may serve thee with a chaste body, and please thee with a clean heart.
-O God, the Creator and Redeemer of all the faithful, give to the souls of thy servants departed the remission of all their sins: that, through pious supplication, they may obtain the pardon which they have always desired.
-Direct, we beseech thee, O Lord, our actions by thy holy inspirations, and carry them on by thy gracious assistance: that every prayer and work of ours may begin always from thee, and through thee be happily ended.
-Almighty and everlasting God, who hast dominion over the living and the dead, and art merciful to all whom thou foreknowest will be thine by faith and good works: we humbly beseech thee that those for whom we intend to pour forth our prayers, whether this present world still detain them in the flesh or the world to come has already received them out of their bodies, may, through the intercession of all thy saints, by the clemency of thy goodness obtain the remission of all their sins. Through our Lord Jesus Christ. Amen.
+O God, whose property is always to have mercy and to spare: {/}receive our petition; {/}that we, and all thy servants who are bound by the chains of sin, {/}may by the compassion of thy goodness be mercifully absolved.
+Graciously hear, we beseech thee, O Lord, the prayers of thy suppliants, {/}and pardon the sins of those who confess to thee: {/}that in thy bounty thou mayest grant us both pardon and peace.
+In thy clemency, O Lord, show unto us thine unspeakable mercy: {/}that thou mayest both loose us from all our sins, {/}and deliver us from the punishments which we deserve for them.
+O God, who by sin art offended and by penance pacified: {/}mercifully regard the prayers of thy suppliant people, {/}and turn away the scourges of thine anger, which we deserve for our sins.
+Almighty, everlasting God, have mercy upon thy servant N., our Sovereign Pontiff, {/}and direct him according to thy clemency into the way of everlasting salvation: {/}that by thy grace he may desire those things that are pleasing to thee, {/}and perform them with all his strength.
+O God, from whom are holy desires, good counsels and just works: {/}give to thy servants that peace which the world cannot give; {/}that our hearts be set to keep thy commandments, {/}and that being removed from the fear of our enemies, we may pass our time in peace under thy protection.
+Inflame, O Lord, our desire and heart with the fire of the Holy Spirit: {/}that we may serve thee with a chaste body, {/}and please thee with a clean heart.
+O God, the Creator and Redeemer of all the faithful, {/}give to the souls of thy servants departed the remission of all their sins: {/}that, through pious supplication, they may obtain the pardon which they have always desired.
+Direct, we beseech thee, O Lord, our actions by thy holy inspirations, {/}and carry them on by thy gracious assistance: {/}that every prayer and work of ours may begin always from thee, {/}and through thee be happily ended.
+Almighty and everlasting God, who hast dominion over the living and the dead, {/}and art merciful to all whom thou foreknowest will be thine by faith and good works: {/}we humbly beseech thee {/}that those for whom we intend to pour forth our prayers, {/}whether this present world still detain them in the flesh or the world to come has already received them out of their bodies, {/}may, through the intercession of all thy saints, {/}by the clemency of thy goodness obtain the remission of all their sins. {/}Through our Lord Jesus Christ. Amen.
 
 ℣ The Lord be with you.
 ℟ And with thy spirit.

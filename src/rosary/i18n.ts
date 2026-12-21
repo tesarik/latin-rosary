@@ -132,6 +132,8 @@ type Strings = {
   startPrayerAria: (prayerName: string) => string;
   stepXofY: (step: number, total: number) => string;
   moreTextBelow: string;
+  // The prayer's text could not be loaded (no signal): the card says so.
+  textNotLoaded: string;
   jumpToOpeningPaterNoster: (step: number, total: number) => string;
   jumpToDecade: (n: number) => string;
   rosaryAria: (step: number, total: number) => string;
@@ -323,6 +325,7 @@ export const STRINGS: Record<Locale, Strings> = {
     startPrayerAria: (n) => `Začít modlitbu — ${n}`,
     stepXofY: (s, t) => `krok ${s} z ${t}`,
     moreTextBelow: "Text pokračuje níž",
+    textNotLoaded: "Text modlitby se nepodařilo načíst. Zkouším to znovu…",
     jumpToOpeningPaterNoster: (s, t) => `Skočit na Pater Noster úvodu, krok ${s} z ${t}`,
     jumpToDecade: (n) => `Skočit na ${n}. desátek`,
     rosaryAria: (s, t) => `Růženec, krok ${s} z ${t}`,
@@ -512,6 +515,7 @@ export const STRINGS: Record<Locale, Strings> = {
     startPrayerAria: (n) => `Start prayer — ${n}`,
     stepXofY: (s, t) => `step ${s} of ${t}`,
     moreTextBelow: "More text below",
+    textNotLoaded: "The prayer's text could not be loaded. Trying again…",
     jumpToOpeningPaterNoster: (s, t) => `Jump to opening Pater Noster, step ${s} of ${t}`,
     jumpToDecade: (n) => `Jump to decade ${n}`,
     rosaryAria: (s, t) => `Rosary, step ${s} of ${t}`,

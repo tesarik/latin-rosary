@@ -186,6 +186,33 @@ describe("the prayer language switch", () => {
     expect(card().textContent).not.toContain("{/}");
   });
 
+  it("pairs a litany line by line under the Latin, even where the two parse differently", async () => {
+    localStorage.setItem("ruzenec_hint_seen", "1");
+    localStorage.setItem("ruzenec_locale", "cs");
+    localStorage.setItem("ruzenec_interlinear", "1");
+    location.hash = "#pray=humility";
+    render(<Rosary />);
+    const card = () => document.querySelector('[aria-live="polite"]')!.textContent!;
+    // The Latin opening is an invocation, the Czech one prose: still paired,
+    // the Czech before the Latin's next line.
+    await screen.findByText(/Ježíši tichý, Srdce pokorného/);
+    const text = card();
+    expect(text.indexOf("Ježíši tichý")).toBeGreaterThan(text.indexOf("O Iesu, mitis"));
+    expect(text.indexOf("Ježíši tichý")).toBeLessThan(text.indexOf("A desidério, ut æstimer"));
+    expect(text.indexOf("Od touhy, abych byl vážen")).toBeLessThan(text.indexOf("A desidério, ut amer"));
+  });
+
+  it("pairs a litany's collect phrase by phrase, never showing the break points", async () => {
+    localStorage.setItem("ruzenec_hint_seen", "1");
+    localStorage.setItem("ruzenec_interlinear", "1");
+    location.hash = "#pray=sacred_heart";
+    render(<Rosary />);
+    stepTo(4); // Agnus Dei and the collect
+    expect(await screen.findByText("and upon the praises and satisfaction he offers thee in the name of sinners;")).toBeTruthy();
+    expect(screen.getByText("et in laudes et satisfactiónes, quas in nómine peccatórum tibi persólvit,")).toBeTruthy();
+    expect(document.querySelector('[aria-live="polite"]')!.textContent).not.toContain("{/}");
+  });
+
   it("reads the old three-way switch's middle position as the translation under the Latin", async () => {
     localStorage.setItem("ruzenec_hint_seen", "1");
     localStorage.setItem("ruzenec_prayer_language", "both");

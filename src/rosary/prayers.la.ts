@@ -1441,12 +1441,12 @@ Agnus Dei, qui tollis peccáta mundi, miserére nobis.
 
 ℣ Ora pro nobis, sancta Dei Génitrix.
 ℟ Ut digni efficiámur promissiónibus Christi.
-Orémus. Concéde nos fámulos tuos, quǽsumus, Dómine Deus, perpétua mentis et córporis sanitáte gaudére: et gloriósa beátæ Maríæ semper Vírginis intercessióne, a præsénti liberári tristítia, et ætérna pérfrui lætítia. Per Christum Dóminum nostrum. Amen.
+Orémus. {/}Concéde nos fámulos tuos, quǽsumus, Dómine Deus, perpétua mentis et córporis sanitáte gaudére: {/}et gloriósa beátæ Maríæ semper Vírginis intercessióne, {/}a præsénti liberári tristítia, et ætérna pérfrui lætítia. {/}Per Christum Dóminum nostrum. Amen.
 
 {r}Tempore Advéntus:{/r}
 ℣ Angelus Dómini nuntiávit Maríæ.
 ℟ Et concépit de Spíritu Sancto.
-Orémus. Deus, qui de beátæ Maríæ Vírginis útero Verbum tuum, Angelo nuntiánte, carnem suscípere voluísti: præsta supplícibus tuis; ut, qui vere eam Genitrícem Dei crédimus, eius apud te intercessiónibus adiuvémur. Per Christum Dóminum nostrum. Amen.
+Orémus. {/}Deus, qui de beátæ Maríæ Vírginis útero Verbum tuum, Angelo nuntiánte, carnem suscípere voluísti: {/}præsta supplícibus tuis; {/}ut, qui vere eam Genitrícem Dei crédimus, eius apud te intercessiónibus adiuvémur. {/}Per Christum Dóminum nostrum. Amen.
 
 {r}Tempore Nativitátis:{/r}
 ℣ Post partum, Virgo, invioláta permansísti.
@@ -1511,7 +1511,7 @@ Agnus Dei, qui tollis peccáta mundi, miserére nobis.
 
 ℣ Iesu, mitis et húmilis Corde.
 ℟ Fac cor nostrum secúndum Cor tuum.
-Orémus. Omnípotens sempitérne Deus, réspice in Cor dilectíssimi Fílii tui, et in laudes et satisfactiónes, quas in nómine peccatórum tibi persólvit, iísque misericórdiam tuam peténtibus tu véniam concéde placátus, in nómine eiúsdem Fílii tui Iesu Christi, qui tecum vivit et regnat in sǽcula sæculórum. Amen.`,
+Orémus. {/}Omnípotens sempitérne Deus, réspice in Cor dilectíssimi Fílii tui, {/}et in laudes et satisfactiónes, quas in nómine peccatórum tibi persólvit, {/}iísque misericórdiam tuam peténtibus tu véniam concéde placátus, {/}in nómine eiúsdem Fílii tui Iesu Christi, qui tecum vivit et regnat in sǽcula sæculórum. Amen.`,
 
   // Litany of the Most Holy Name of Jesus. One of the six litanies approved for
   // public recitation; the Latin is the fixed traditional text. Structure and
@@ -1603,7 +1603,7 @@ Agnus Dei, qui tollis peccáta mundi, miserére nobis, Iesu.
 
 ℣ Iesu, audi nos.
 ℟ Iesu, exáudi nos.
-Orémus. Dómine Iesu Christe, qui dixísti: Pétite et accipiétis; quǽrite et inveniétis; pulsáte et aperiétur vobis: quǽsumus, da nobis peténtibus diviníssimi tui amóris afféctum, ut te toto corde, ore et ópere diligámus, et a tua numquam laude cessémus. Sancti Nóminis tui, Dómine, timórem páriter et amórem fac nos habére perpétuum, quia numquam tua gubernatióne destítuis, quos in soliditáte tuæ dilectiónis instítuis. Qui vivis et regnas in sǽcula sæculórum. Amen.`,
+Orémus. {/}Dómine Iesu Christe, qui dixísti: {/}Pétite et accipiétis; quǽrite et inveniétis; pulsáte et aperiétur vobis: {/}quǽsumus, da nobis peténtibus diviníssimi tui amóris afféctum, {/}ut te toto corde, ore et ópere diligámus, et a tua numquam laude cessémus. {/}Sancti Nóminis tui, Dómine, timórem páriter et amórem fac nos habére perpétuum, {/}quia numquam tua gubernatióne destítuis, quos in soliditáte tuæ dilectiónis instítuis. {/}Qui vivis et regnas in sǽcula sæculórum. Amen.`,
 
   // ---------------------------------------------------------------------------
   // Litany of Humility. UNLIKE THE OTHER THREE LITANIES, THE LATIN IS NOT A
@@ -1800,7 +1800,7 @@ Agnus Dei, qui tollis peccáta mundi, miserére nobis.
 
 ℣ Constítuit eum dóminum domus suæ.
 ℟ Et príncipem omnis possessiónis suæ.
-Orémus. Deus, qui ineffábili providéntia beátum Ioseph sanctíssimæ Genitrícis tuæ sponsum elígere dignátus es: præsta, quǽsumus, ut quem protectórem venerámur in terris, intercessórem habére mereámur in cælis. Per Christum Dóminum nostrum. Amen.`,
+Orémus. {/}Deus, qui ineffábili providéntia beátum Ioseph sanctíssimæ Genitrícis tuæ sponsum elígere dignátus es: {/}præsta, quǽsumus, {/}ut quem protectórem venerámur in terris, intercessórem habére mereámur in cælis. {/}Per Christum Dóminum nostrum. Amen.`,
 
   // Litany of the Most Precious Blood — drawn up by the Sacred Congregation of
   // Rites and promulgated by John XXIII, 24 February 1960. The last of the six
@@ -1847,7 +1847,7 @@ Agnus Dei, qui tollis peccáta mundi, miserére nobis.
 
 ℣ Redemísti nos, Dómine, in sánguine tuo.
 ℟ Et fecísti nos Deo nostro regnum.
-Orémus. Omnípotens sempitérne Deus, qui unigénitum Fílium tuum mundi Redemptórem constituísti, ac eius sánguine placári voluísti: concéde, quǽsumus, salútis nostræ prétium ita venerári, atque a præséntis vitæ malis eius virtúte deféndi in terris, ut fructu perpétuo lætémur in cælis. Per eúndem Christum Dóminum nostrum. Amen.`,
+Orémus. {/}Omnípotens sempitérne Deus, qui unigénitum Fílium tuum mundi Redemptórem constituísti, ac eius sánguine placári voluísti: {/}concéde, quǽsumus, salútis nostræ prétium ita venerári, {/}atque a præséntis vitæ malis eius virtúte deféndi in terris, {/}ut fructu perpétuo lætémur in cælis. {/}Per eúndem Christum Dóminum nostrum. Amen.`,
 
   // ---------------------------------------------------------------------------
   // Litany of the Saints — the traditional form, Latin transcribed verbatim from
@@ -2095,16 +2095,16 @@ Kýrie, eléison. 2×`,
 ℟ Et cum spíritu tuo.`,
 
   [PRAYER_TYPES.LITANY_SAINTS_COLLECTS]: `Orémus.
-Deus, cui próprium est miseréri semper et párcere: súscipe deprecatiónem nostram; ut nos, et omnes fámulos tuos, quos delictórum caténa constríngit, miserátio tuæ pietátis cleménter absólvat.
-Exáudi, quǽsumus, Dómine, súpplicum preces, et confiténtium tibi parce peccátis: ut páriter nobis indulgéntiam tríbuas benígnus et pacem.
-Ineffábilem nobis, Dómine, misericórdiam tuam cleménter osténde: ut simul nos et a peccátis ómnibus éxuas, et a pœnis quas pro his merémur, erípias.
-Deus, qui culpa offénderis, pæniténtia placáris: preces pópuli tui supplicántis propítius réspice; et flagélla tuæ iracúndiæ, quæ pro peccátis nostris merémur, avérte.
-Omnípotens sempitérne Deus, miserére fámulo tuo Pontifici nostro N., et dírige eum secúndum tuam cleméntiam in viam salútis ætérnæ: ut, te donánte, tibi plácita cúpiat, et tota virtúte perfíciat.
-Deus, a quo sancta desidéria, recta consília, et iusta sunt ópera: da servis tuis illam, quam mundus dare non potest, pacem; ut et corda nostra mandátis tuis dédita, et, hóstium subláta formídine, témpora sint tua protectióne tranquílla.
-Ure igne Sancti Spíritus renes nostros et cor nostrum, Dómine: ut tibi casto córpore serviámus, et mundo corde placeámus.
-Fidélium, Deus ómnium Cónditor et Redémptor, animábus famulórum famularúmque tuárum remissiónem cunctórum tríbue peccatórum: ut indulgéntiam, quam semper optavérunt, piis supplicatiónibus consequántur.
-Actiónes nostras, quǽsumus, Dómine, aspirándo prǽveni et adiuvándo proséquere: ut cuncta orátio et operátio a te semper incípiat et per te cœpta finiátur.
-Omnípotens sempitérne Deus, qui vivórum domináris simul et mortuórum, omniúmque miseréris, quos tuos fide et ópere futúros esse prænóscis: te súpplices exorámus; ut pro quibus effúndere preces decrévimus, quosque vel præsens sǽculum adhuc in carne rétinet vel futúrum iam exútos córpore suscépit, intercedéntibus ómnibus Sanctis tuis, pietátis tuæ cleméntia, ómnium delictórum suórum véniam consequántur. Per Dóminum nostrum Iesum Christum. Amen.
+Deus, cui próprium est miseréri semper et párcere: {/}súscipe deprecatiónem nostram; {/}ut nos, et omnes fámulos tuos, quos delictórum caténa constríngit, {/}miserátio tuæ pietátis cleménter absólvat.
+Exáudi, quǽsumus, Dómine, súpplicum preces, {/}et confiténtium tibi parce peccátis: {/}ut páriter nobis indulgéntiam tríbuas benígnus et pacem.
+Ineffábilem nobis, Dómine, misericórdiam tuam cleménter osténde: {/}ut simul nos et a peccátis ómnibus éxuas, {/}et a pœnis quas pro his merémur, erípias.
+Deus, qui culpa offénderis, pæniténtia placáris: {/}preces pópuli tui supplicántis propítius réspice; {/}et flagélla tuæ iracúndiæ, quæ pro peccátis nostris merémur, avérte.
+Omnípotens sempitérne Deus, miserére fámulo tuo Pontifici nostro N., {/}et dírige eum secúndum tuam cleméntiam in viam salútis ætérnæ: {/}ut, te donánte, tibi plácita cúpiat, {/}et tota virtúte perfíciat.
+Deus, a quo sancta desidéria, recta consília, et iusta sunt ópera: {/}da servis tuis illam, quam mundus dare non potest, pacem; {/}ut et corda nostra mandátis tuis dédita, {/}et, hóstium subláta formídine, témpora sint tua protectióne tranquílla.
+Ure igne Sancti Spíritus renes nostros et cor nostrum, Dómine: {/}ut tibi casto córpore serviámus, {/}et mundo corde placeámus.
+Fidélium, Deus ómnium Cónditor et Redémptor, {/}animábus famulórum famularúmque tuárum remissiónem cunctórum tríbue peccatórum: {/}ut indulgéntiam, quam semper optavérunt, piis supplicatiónibus consequántur.
+Actiónes nostras, quǽsumus, Dómine, aspirándo prǽveni {/}et adiuvándo proséquere: {/}ut cuncta orátio et operátio a te semper incípiat {/}et per te cœpta finiátur.
+Omnípotens sempitérne Deus, qui vivórum domináris simul et mortuórum, {/}omniúmque miseréris, quos tuos fide et ópere futúros esse prænóscis: {/}te súpplices exorámus; {/}ut pro quibus effúndere preces decrévimus, {/}quosque vel præsens sǽculum adhuc in carne rétinet vel futúrum iam exútos córpore suscépit, {/}intercedéntibus ómnibus Sanctis tuis, {/}pietátis tuæ cleméntia, ómnium delictórum suórum véniam consequántur. {/}Per Dóminum nostrum Iesum Christum. Amen.
 
 ℣ Dóminus vobíscum.
 ℟ Et cum spíritu tuo.

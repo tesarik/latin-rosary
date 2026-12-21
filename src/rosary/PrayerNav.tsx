@@ -133,7 +133,9 @@ export default function PrayerNav({ accentColor, theme, locale, atStart, atEnd, 
               boxShadow: `0 4px 16px ${accentColor}40`,
             }}
           >
-            {t.finish} ✝
+            {/* U+FE0E: the cross as text, in the button's colour — iOS would
+                otherwise draw it as a purple emoji tile. */}
+            {t.finish} {"\u271D\uFE0E"}
           </button>
         )}
       </nav>

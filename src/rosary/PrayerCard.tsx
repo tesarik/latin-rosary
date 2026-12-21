@@ -3,12 +3,12 @@ import { MissalArt } from "./MissalArt";
 import { currentLook } from "./look";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type MutableRefObject, type ReactNode, type Ref } from "react";
 import { PRAYER_TYPES, getHailMary, getHailMaryTr } from "./prayers";
-import { useLatin, useTranslation } from "./translations";
+import { latinFailed, useLatin, useTranslation } from "./translations";
 import { sliceLines, type SequenceItem } from "./sequence";
 import { segments, stripBreaks } from "./breaks";
 import { STRINGS, type Locale, type PrayerLanguage } from "./i18n";
 import { accentText, type Theme } from "./theme";
-import { parseLitany, type LitanyBlock } from "./litany";
+import { litanyLines, parseLitany } from "./litany";
 import { FRUCTUS_LABEL, type Meditation } from "./meditations";
 
 // Render prayer text, turning `{r}…{/r}` spans into red liturgical rubrics
@@ -38,42 +38,75 @@ function withRubrics(text: string): ReactNode {
 // top while the run scrolls past; a lone invocation keeps its response inline,
 // styled like the band (accent colour, upright). See `parseLitany` in litany.ts.
 // With `tr` (the Latin with the translation, PrayerLanguage "both"), each line
-// is followed by its translation, and a band carries both responses; that
-// needs the two texts to parse alike (they keep one line structure, so they
-// do), otherwise the translation follows the whole Latin.
+// is followed by its translation — the texts keep one line structure, so line
+// n of the one is line n of the other, however each parses (`litanyLines`).
+// A band carries both responses when the run's lines are one run in the
+// translation too; otherwise each translated line keeps its own response.
+// A long line with break points (a collect, breaks.ts) pairs phrase by
+// phrase, like any other prayer. Only texts that have lost their common line
+// count (never, in the tables) put the translation after the whole Latin.
 function renderLitany(text: string, accent: string, tr?: { text: string; locale: Locale }): ReactNode {
-  const blocks = parseLitany(text);
-  const trBlocks = tr ? parseLitany(tr.text) : undefined;
-  const paired = !!trBlocks && sameShape(blocks, trBlocks);
-  if (tr && !paired) {
+  const blocks = parseLitany(stripBreaks(text));
+  const laLines = text.split("\n");
+  const trLines = tr?.text.split("\n");
+  if (tr && trLines!.length !== laLines.length) {
     return <>
       {renderLitany(text, accent)}
       <div lang={tr.locale} style={{ ...TR_STYLE, marginTop: "1em" }}>{renderLitany(tr.text, accent)}</div>
     </>;
   }
-  const under = (node: ReactNode) => paired
+  const paired = !!tr;
+  const trInfo = tr ? litanyLines(parseLitany(stripBreaks(tr.text))) : [];
+  const under = (node: ReactNode) => paired && node !== null
     ? <div lang={tr!.locale} style={TR_STYLE}>{node}</div>
     : null;
+  const response = (r: string) => <span style={{ color: accent, fontWeight: 600 }}>{r}</span>;
+  // A translated line as it stands: prose as is, an invocation with its
+  // response in the accent colour.
+  const trLine = (n: number): ReactNode => {
+    const t = trInfo[n];
+    if (!t || t.kind === "blank") return null;
+    if (t.kind === "plain") return withRubrics(t.line);
+    return <>{t.invocation}{t.kind === "run" ? "," : ""} {response(t.response)}</>;
+  };
+  const lineMargin = paired ? "3px 0 7px" : "3px 0";
+  let n = 0;
   return blocks.map((b, i) => {
-    const t = trBlocks?.[i];
+    const at = n;
+    n += b.kind === "run" ? b.invocations.length : 1;
     switch (b.kind) {
       case "blank":
         return <div key={i} aria-hidden="true" style={{ height: "0.6em" }} />;
-      case "plain":
+      case "plain": {
+        const la = segments(laLines[at]!);
+        const tl = paired ? segments(trLines![at]!) : [];
+        if (la.length > 1 && la.length === tl.length) {
+          return <div key={i}>{la.map((piece, j) => (
+            <div key={j} style={{ margin: lineMargin }}>
+              {withRubrics(piece)}
+              {under(withRubrics(tl[j]!))}
+            </div>
+          ))}</div>;
+        }
         return (
-          <div key={i} style={{ margin: paired ? "3px 0 7px" : "3px 0" }}>
+          <div key={i} style={{ margin: lineMargin }}>
             {withRubrics(b.line)}
-            {t?.kind === "plain" && under(withRubrics(t.line))}
+            {under(trLine(at))}
           </div>
         );
+      }
       case "single":
         return (
-          <div key={i} style={{ margin: paired ? "3px 0 7px" : "3px 0" }}>
-            {b.invocation} <span style={{ color: accent, fontWeight: 600 }}>{b.response}</span>
-            {t?.kind === "single" && under(<>{t.invocation} <span style={{ color: accent, fontWeight: 600 }}>{t.response}</span></>)}
+          <div key={i} style={{ margin: lineMargin }}>
+            {b.invocation} {response(b.response)}
+            {under(trLine(at))}
           </div>
         );
-      case "run":
+      case "run": {
+        const first = trInfo[at];
+        const trRun = first?.kind === "run"
+          && b.invocations.every((_, j) => { const t = trInfo[at + j]; return t?.kind === "run" && t.block === first.block; })
+          ? first : undefined;
         return (
           <div key={i}>
             <div style={{
@@ -89,25 +122,21 @@ function renderLitany(text: string, accent: string, tr?: { text: string; locale:
               borderBottom: "1px solid var(--border)",
             }}>
               ℟ {b.response}
-              {t?.kind === "run" && <div lang={tr!.locale} style={{ ...TR_STYLE, color: accent }}>℟ {t.response}</div>}
+              {trRun && <div lang={tr!.locale} style={{ ...TR_STYLE, color: accent }}>℟ {trRun.response}</div>}
             </div>
-            {b.invocations.map((inv, j) => (
-              <div key={j} style={{ margin: paired ? "3px 0 7px" : "3px 0" }}>
-                {inv}
-                {t?.kind === "run" && under(t.invocations[j])}
-              </div>
-            ))}
+            {b.invocations.map((inv, j) => {
+              const t = trInfo[at + j];
+              return (
+                <div key={j} style={{ margin: lineMargin }}>
+                  {inv}
+                  {under(trRun && t?.kind === "run" ? t.invocation : trLine(at + j))}
+                </div>
+              );
+            })}
           </div>
         );
+      }
     }
-  });
-}
-
-// Two litany texts parse alike: the same blocks, runs of the same length.
-function sameShape(a: LitanyBlock[], b: LitanyBlock[]): boolean {
-  return a.length === b.length && a.every((x, i) => {
-    const y = b[i]!;
-    return x.kind === y.kind && (x.kind !== "run" || (y.kind === "run" && x.invocations.length === y.invocations.length));
   });
 }
 
@@ -222,8 +251,27 @@ function PrayerBody({ currentPrayer, accentColor, locale, language, fontSizeClam
   const latinFull = latinTable?.[currentPrayer.type];
   // Until the Latin has loaded: the translation if that is what is asked
   // for, else an empty card that says it is busy.
+  // If it failed (no signal on reopening the app), the card says so while it
+  // tries again on its own (translations.ts); a reload is the way out when the
+  // browser won't fetch a failed module twice.
   if (latinFull === undefined && !(showTranslation && trText !== undefined)) {
-    return <div aria-busy="true" style={{ ...sizedBodyStyle, minHeight: "3em" }} />;
+    if (!latinFailed()) return <div aria-busy="true" style={{ ...sizedBodyStyle, minHeight: "3em" }} />;
+    const t = STRINGS[locale];
+    return (
+      <div lang={locale} aria-busy="true" style={{ ...sizedBodyStyle, fontFamily: "Arial, sans-serif", fontSize: ui(15), color: "var(--text-muted)" }}>
+        <div>{t.textNotLoaded}</div>
+        <button
+          onClick={(e) => { e.stopPropagation(); window.location.reload(); }}
+          style={{
+            marginTop: 12, padding: "8px 18px", borderRadius: 10, cursor: "pointer",
+            border: "1px solid var(--border)", background: "transparent", color: "var(--text)",
+            fontFamily: "inherit", fontSize: ui(15),
+          }}
+        >
+          {t.errorReload}
+        </button>
+      </div>
+    );
   }
   const latin = latinFull !== undefined ? cut(latinFull) : trText!;
   if (both && trText !== undefined) {
@@ -315,7 +363,7 @@ type Props = {
 // With the translation under the Latin (`language` "both") it stands under
 // each line where both texts have as many lines, under each phrase where the
 // text has break points (breaks.ts), else under the paragraph; a litany pairs
-// invocations when both texts parse alike (`sameShape`). Until the
+// line by line, and a collect in it phrase by phrase. Until the
 // translation table has loaded, the Latin shows alone, untagged.
 //
 // `contained` (the prayer screen): the card grows with its text up to the
